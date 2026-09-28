@@ -1,4 +1,6 @@
-﻿namespace FinalProject
+﻿using Microsoft.VisualBasic;
+
+namespace FinalProject
 {
     partial class Form1
     {
@@ -28,6 +30,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.Controls.Add(WorkerCollection.CreateProfile(Properties.Resources.placeholder));
+
+            
             label1 = new Label();
             button1 = new Button();
             button2 = new Button();

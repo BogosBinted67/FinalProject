@@ -10,6 +10,9 @@ namespace FinalProject.Forms
 {
     public partial class Form3 : Form
     {
+        
+        Form1 f1;
+        form4 f4; 
         public Form3()
         {
             InitializeComponent();
@@ -18,9 +21,27 @@ namespace FinalProject.Forms
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            if (comboBox1.SelectedIndex == 0)
+            {
+                if (f1 is null)
+                {
+                    f1 = new Form1();
+                    //f1.FormClosed += f1_FormClosed;
+                }
+  
+                f1.Show(this);
+                this.Hide();
+            }
+            else if (comboBox1.SelectedIndex == 1)
+            {
+                Application.Exit();
+            }
         }
-
+        void f1_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            f1 = null;
+            Show();
+        }
         private void pictureBox1_Click(object sender, EventArgs e)
         {
 
@@ -59,6 +80,24 @@ namespace FinalProject.Forms
         private void pictureBox8_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+            if (f4 is null)
+            {
+                f4 = new form4();
+                f4.FormClosed += f4_FormClosed;
+            }
+
+            f4.Show(this);
+            this.Hide();
+        }
+
+        void f4_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            f4 = null;
+            Show();
         }
     }
 }
