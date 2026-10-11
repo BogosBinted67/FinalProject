@@ -10,9 +10,9 @@ namespace FinalProject.Forms
 {
     public partial class Form3 : Form
     {
-        
+
         Form1 f1;
-        form4 f4; 
+        form4 f4;
         public Form3()
         {
             InitializeComponent();
@@ -28,7 +28,7 @@ namespace FinalProject.Forms
                     f1 = new Form1();
                     //f1.FormClosed += f1_FormClosed;
                 }
-  
+
                 f1.Show(this);
                 this.Hide();
             }
@@ -98,6 +98,11 @@ namespace FinalProject.Forms
         {
             f4 = null;
             Show();
+        }
+
+        private void Form3_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
