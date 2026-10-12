@@ -8,9 +8,11 @@ public class WorkerCollection()
 	public static Control CreateProfile(Image workerimage)
 	{
 		PictureBox profile = new PictureBox();
-
+		profile.SizeMode = PictureBoxSizeMode.StretchImage;
 		profile.Image = workerimage;
-		profile.Location = new Point(200, 200);
+		profile.Width = 85;
+        profile.Height = 118;
+        profile.Location = new Point(200, 200);
 		return profile;
 	}
 }

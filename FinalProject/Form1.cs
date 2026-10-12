@@ -8,14 +8,23 @@ namespace FinalProject
     using System.Drawing;
     using System.Text;
     using System.Windows.Forms;
+    using System.Diagnostics;
 
     public partial class Form1 : Form
     {
         Form2 f2;
         public Form1()
         {
+
+
+            Worker pop = new Worker(Worker.Type.Pop, Worker.Rarity.Epic);
             InitializeComponent();
-            this.Controls.Add(WorkerCollection.CreateProfile(Properties.Resources.placeholder));
+            this.Controls.Add(WorkerCollection.CreateProfile(pop.WorkerSprite));
+            Debug.WriteLine("Type: " + pop.WorkerType);
+            Debug.WriteLine("Type: " + pop.WorkerRarity);
+            Debug.WriteLine("Money: " + pop.MoneyProd);
+            Debug.WriteLine("Sell: " + pop.SellValue);
+            
 
         }
 

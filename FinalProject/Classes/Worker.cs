@@ -49,6 +49,7 @@
         double moneyprod;
         double sellvalue;
         Image workersprite;
+
         public Worker(Type type, Rarity rarity)
         {
             this.WorkerType = type;
@@ -135,7 +136,7 @@
         }
         private Image GetSprite(Type workertype, Rarity workerrarity)
         {
-            Image sprite;
+            Image sprite = Properties.Resources.common_default;
             switch (workerrarity)
             {
                 case Rarity.Common:
@@ -201,95 +202,96 @@
                 case Rarity.Rare:
                     if (workertype == Type.Default)
                     {
-                        return sprite = Properties.Resources.rare_default;
+                         sprite = Properties.Resources.rare_default;
                     }
                     else if (workertype == Type.Propeller)
                     {
-                        return sprite = Properties.Resources.rare_propeller;
+                         sprite = Properties.Resources.rare_propeller;
                     }
                     else if (workertype == Type.Farmer)
                     {
-                        return sprite = Properties.Resources.rare_farmer;
+                         sprite = Properties.Resources.rare_farmer;
                     }
                     else if (workertype == Type.Racer)
                     {
-                        return sprite = Properties.Resources.rare_racer;
+                         sprite = Properties.Resources.rare_racer;
                     }
                     else if (workertype == Type.Spy)
                     {
-                        return sprite = Properties.Resources.rare_spy;
+                         sprite = Properties.Resources.rare_spy;
                     }
                     else if (workertype == Type.Pop)
                     {
-                        return sprite = Properties.Resources.rare_pop;
+                         sprite = Properties.Resources.rare_pop;
                     }
                     else if (workertype == Type.King)
                     {
-                        return sprite = Properties.Resources.rare_king;
+                         sprite = Properties.Resources.rare_king;
                     }
                     break;
                 case Rarity.Epic:
                     if (workertype == Type.Default)
                     {
-                        return sprite = Properties.Resources.epic_default;
+                         sprite = Properties.Resources.epic_default;
                     }
                     else if (workertype == Type.Propeller)
                     {
-                        return sprite = Properties.Resources.epic_propeller;
+                         sprite = Properties.Resources.epic_propeller;
                     }
                     else if (workertype == Type.Farmer)
                     {
-                        return sprite = Properties.Resources.epic_farmer;
+                         sprite = Properties.Resources.epic_farmer;
                     }
                     else if (workertype == Type.Racer)
                     {
-                        return sprite = Properties.Resources.epic_racer;
+                         sprite = Properties.Resources.epic_racer;
                     }
                     else if (workertype == Type.Spy)
                     {
-                        return sprite = Properties.Resources.epic_spy;
+                         sprite = Properties.Resources.epic_spy;
                     }
                     else if (workertype == Type.Pop)
                     {
-                        return sprite = Properties.Resources.epic_pop;
+                         sprite = Properties.Resources.epic_pop;
                     }
                     else if (workertype == Type.King)
                     {
-                        return sprite = Properties.Resources.epic_king;
+                         sprite = Properties.Resources.epic_king;
                     }
                     break;
                 case Rarity.Legendary:
                     if (workertype == Type.Default)
                     {
-                        return sprite = Properties.Resources.legendary_default;
+                         sprite = Properties.Resources.legendary_default;
                     }
                     else if (workertype == Type.Propeller)
                     {
-                        return sprite = Properties.Resources.legendary_propeller;
+                         sprite = Properties.Resources.legendary_propeller;
                     }
                     else if (workertype == Type.Farmer)
                     {
-                        return sprite = Properties.Resources.legendary_farmer;
+                         sprite = Properties.Resources.legendary_farmer;
                     }
                     else if (workertype == Type.Racer)
                     {
-                        return sprite = Properties.Resources.legendary_racer;
+                         sprite = Properties.Resources.legendary_racer;
                     }
                     else if (workertype == Type.Spy)
                     {
-                        return sprite = Properties.Resources.legendary_spy;
+                        sprite = Properties.Resources.legendary_spy;
                     }
                     else if (workertype == Type.Pop)
                     {
-                        return sprite = Properties.Resources.legendary_pop;
+                        sprite = Properties.Resources.legendary_pop;
                     }
                     else if (workertype == Type.King)
                     {
-                        return sprite = Properties.Resources.legendary_king;
+                        sprite = Properties.Resources.legendary_king;
                     }
                     break;
-
+                    
             }
+            return sprite;
         }
     }
 

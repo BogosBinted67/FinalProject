@@ -15,6 +15,8 @@ namespace FinalProject.Forms
         form4 f4;
         public Form3()
         {
+            Worker[] fieldWorkers = new Worker[8];
+            Worker getStoreWork = new Worker(Worker.Type.Default, Worker.Rarity.Common); 
             InitializeComponent();
         }
 
