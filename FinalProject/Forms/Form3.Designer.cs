@@ -29,120 +29,134 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            contextMenuStrip1 = new ContextMenuStrip(components);
-            pictureBox1 = new PictureBox();
-            pictureBox2 = new PictureBox();
-            pictureBox3 = new PictureBox();
-            pictureBox4 = new PictureBox();
-            pictureBox5 = new PictureBox();
-            pictureBox6 = new PictureBox();
-            pictureBox7 = new PictureBox();
-            pictureBox8 = new PictureBox();
+            settingsMenu = new ContextMenuStrip(components);
+            plot1 = new PictureBox();
+            plot2 = new PictureBox();
+            plot3 = new PictureBox();
+            plot4 = new PictureBox();
+            plot5 = new PictureBox();
+            plot6 = new PictureBox();
+            plot7 = new PictureBox();
+            plot8 = new PictureBox();
             comboBox1 = new ComboBox();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label5 = new Label();
-            label6 = new Label();
-            label7 = new Label();
+            status1 = new Label();
+            status2 = new Label();
+            status3 = new Label();
+            status4 = new Label();
+            status5 = new Label();
+            status6 = new Label();
+            status7 = new Label();
             label8 = new Label();
-            pictureBox9 = new PictureBox();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
+            worker3 = new PictureBox();
+            worker4 = new PictureBox();
+            worker2 = new PictureBox();
+            worker1 = new PictureBox();
+            worker5 = new PictureBox();
+            worker6 = new PictureBox();
+            worker7 = new PictureBox();
+            worker8 = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)plot1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)plot2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)plot3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)plot4).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)plot5).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)plot6).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)plot7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)plot8).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker4).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker5).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker6).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)worker8).BeginInit();
             SuspendLayout();
             // 
             // contextMenuStrip1
             // 
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(61, 4);
+            settingsMenu.Name = "contextMenuStrip1";
+            settingsMenu.Size = new Size(61, 4);
             // 
             // pictureBox1
             // 
-            pictureBox1.BackColor = SystemColors.ActiveBorder;
-            pictureBox1.Location = new Point(154, 132);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(100, 88);
-            pictureBox1.TabIndex = 6;
-            pictureBox1.TabStop = false;
-            pictureBox1.Click += pictureBox1_Click;
+            plot1.BackColor = SystemColors.ActiveBorder;
+            plot1.Location = new Point(154, 132);
+            plot1.Name = "pictureBox1";
+            plot1.Size = new Size(100, 88);
+            plot1.TabIndex = 6;
+            plot1.TabStop = false;
+            plot1.Click += pictureBox1_Click;
             // 
             // pictureBox2
             // 
-            pictureBox2.BackColor = SystemColors.ActiveBorder;
-            pictureBox2.Location = new Point(277, 132);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(100, 88);
-            pictureBox2.TabIndex = 7;
-            pictureBox2.TabStop = false;
-            pictureBox2.Click += pictureBox2_Click;
+            plot2.BackColor = SystemColors.ActiveBorder;
+            plot2.Location = new Point(277, 132);
+            plot2.Name = "pictureBox2";
+            plot2.Size = new Size(100, 88);
+            plot2.TabIndex = 7;
+            plot2.TabStop = false;
+            plot2.Click += pictureBox2_Click;
             // 
             // pictureBox3
             // 
-            pictureBox3.BackColor = SystemColors.ActiveBorder;
-            pictureBox3.Location = new Point(405, 132);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(100, 88);
-            pictureBox3.TabIndex = 8;
-            pictureBox3.TabStop = false;
-            pictureBox3.Click += pictureBox3_Click;
+            plot3.BackColor = SystemColors.ActiveBorder;
+            plot3.Location = new Point(405, 132);
+            plot3.Name = "pictureBox3";
+            plot3.Size = new Size(100, 88);
+            plot3.TabIndex = 8;
+            plot3.TabStop = false;
+            plot3.Click += pictureBox3_Click;
             // 
             // pictureBox4
             // 
-            pictureBox4.BackColor = SystemColors.ActiveBorder;
-            pictureBox4.Location = new Point(530, 132);
-            pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(100, 88);
-            pictureBox4.TabIndex = 9;
-            pictureBox4.TabStop = false;
-            pictureBox4.Click += pictureBox4_Click;
+            plot4.BackColor = SystemColors.ActiveBorder;
+            plot4.Location = new Point(530, 132);
+            plot4.Name = "pictureBox4";
+            plot4.Size = new Size(100, 88);
+            plot4.TabIndex = 9;
+            plot4.TabStop = false;
+            plot4.Click += pictureBox4_Click;
             // 
             // pictureBox5
             // 
-            pictureBox5.BackColor = SystemColors.ActiveBorder;
-            pictureBox5.Location = new Point(154, 248);
-            pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(100, 88);
-            pictureBox5.TabIndex = 10;
-            pictureBox5.TabStop = false;
-            pictureBox5.Click += pictureBox5_Click;
+            plot5.BackColor = SystemColors.ActiveBorder;
+            plot5.Location = new Point(154, 270);
+            plot5.Name = "pictureBox5";
+            plot5.Size = new Size(100, 88);
+            plot5.TabIndex = 10;
+            plot5.TabStop = false;
+            plot5.Click += pictureBox5_Click;
             // 
             // pictureBox6
             // 
-            pictureBox6.BackColor = SystemColors.ActiveBorder;
-            pictureBox6.Location = new Point(277, 248);
-            pictureBox6.Name = "pictureBox6";
-            pictureBox6.Size = new Size(100, 88);
-            pictureBox6.TabIndex = 11;
-            pictureBox6.TabStop = false;
-            pictureBox6.Click += pictureBox6_Click;
+            plot6.BackColor = SystemColors.ActiveBorder;
+            plot6.Location = new Point(277, 270);
+            plot6.Name = "pictureBox6";
+            plot6.Size = new Size(100, 88);
+            plot6.TabIndex = 11;
+            plot6.TabStop = false;
+            plot6.Click += pictureBox6_Click;
             // 
             // pictureBox7
             // 
-            pictureBox7.BackColor = SystemColors.ActiveBorder;
-            pictureBox7.Location = new Point(405, 248);
-            pictureBox7.Name = "pictureBox7";
-            pictureBox7.Size = new Size(100, 88);
-            pictureBox7.TabIndex = 12;
-            pictureBox7.TabStop = false;
-            pictureBox7.Click += pictureBox7_Click;
+            plot7.BackColor = SystemColors.ActiveBorder;
+            plot7.Location = new Point(405, 270);
+            plot7.Name = "pictureBox7";
+            plot7.Size = new Size(100, 88);
+            plot7.TabIndex = 12;
+            plot7.TabStop = false;
+            plot7.Click += pictureBox7_Click;
             // 
             // pictureBox8
             // 
-            pictureBox8.BackColor = SystemColors.ActiveBorder;
-            pictureBox8.Location = new Point(530, 248);
-            pictureBox8.Name = "pictureBox8";
-            pictureBox8.Size = new Size(100, 88);
-            pictureBox8.TabIndex = 13;
-            pictureBox8.TabStop = false;
-            pictureBox8.Click += pictureBox8_Click;
+            plot8.BackColor = SystemColors.ActiveBorder;
+            plot8.Location = new Point(530, 270);
+            plot8.Name = "pictureBox8";
+            plot8.Size = new Size(100, 88);
+            plot8.TabIndex = 13;
+            plot8.TabStop = false;
+            plot8.Click += pictureBox8_Click;
             // 
             // comboBox1
             // 
@@ -156,78 +170,79 @@
             comboBox1.Text = "Exit";
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
-            // label1
+            // status1
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 14F);
-            label1.Location = new Point(286, 166);
-            label1.Name = "label1";
-            label1.Size = new Size(82, 25);
-            label1.TabIndex = 15;
-            label1.Text = "Buy: 100";
+            status1.AutoSize = true;
+            status1.Font = new Font("Segoe UI", 14F);
+            status1.Location = new Point(286, 166);
+            status1.Name = "status1";
+            status1.Size = new Size(82, 25);
+            status1.TabIndex = 15;
+            status1.Text = "Buy: 100";
             // 
-            // label2
+            // status2
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 14F);
-            label2.Location = new Point(414, 166);
-            label2.Name = "label2";
-            label2.Size = new Size(82, 25);
-            label2.TabIndex = 16;
-            label2.Text = "Buy: 500";
+            status2.AutoSize = true;
+            status2.Font = new Font("Segoe UI", 14F);
+            status2.Location = new Point(414, 166);
+            status2.Name = "status2";
+            status2.Size = new Size(82, 25);
+            status2.TabIndex = 16;
+            status2.Text = "Buy: 500";
             // 
-            // label3
+            // status3
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 14F);
-            label3.Location = new Point(539, 166);
-            label3.Name = "label3";
-            label3.Size = new Size(71, 25);
-            label3.TabIndex = 17;
-            label3.Text = "Buy: 1k";
+            status3.AutoSize = true;
+            status3.Font = new Font("Segoe UI", 14F);
+            status3.Location = new Point(539, 166);
+            status3.Name = "status3";
+            status3.Size = new Size(71, 25);
+            status3.TabIndex = 17;
+            status3.Text = "Buy: 1k";
             // 
-            // label4
+            // status4
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 14F);
-            label4.Location = new Point(163, 281);
-            label4.Name = "label4";
-            label4.Size = new Size(71, 25);
-            label4.TabIndex = 18;
-            label4.Text = "Buy: 2k";
+            status4.AutoSize = true;
+            status4.Font = new Font("Segoe UI", 14F);
+            status4.Location = new Point(163, 303);
+            status4.Name = "status4";
+            status4.Size = new Size(71, 25);
+            status4.TabIndex = 18;
+            status4.Text = "Buy: 2k";
             // 
-            // label5
+            // status5
             // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 14F);
-            label5.Location = new Point(286, 281);
-            label5.Name = "label5";
-            label5.Size = new Size(71, 25);
-            label5.TabIndex = 19;
-            label5.Text = "Buy: 4k";
+            status5.AutoSize = true;
+            status5.Font = new Font("Segoe UI", 14F);
+            status5.Location = new Point(286, 303);
+            status5.Name = "status5";
+            status5.Size = new Size(71, 25);
+            status5.TabIndex = 19;
+            status5.Text = "Buy: 4k";
             // 
-            // label6
+            // status6
             // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 14F);
-            label6.Location = new Point(414, 281);
-            label6.Name = "label6";
-            label6.Size = new Size(76, 25);
-            label6.TabIndex = 20;
-            label6.Text = "Buy:  6k";
+            status6.AutoSize = true;
+            status6.Font = new Font("Segoe UI", 14F);
+            status6.Location = new Point(414, 303);
+            status6.Name = "status6";
+            status6.Size = new Size(76, 25);
+            status6.TabIndex = 20;
+            status6.Text = "Buy:  6k";
             // 
-            // label7
+            // status7
             // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 14F);
-            label7.Location = new Point(539, 281);
-            label7.Name = "label7";
-            label7.Size = new Size(81, 25);
-            label7.TabIndex = 21;
-            label7.Text = "Buy: 10k";
+            status7.AutoSize = true;
+            status7.Font = new Font("Segoe UI", 14F);
+            status7.Location = new Point(539, 303);
+            status7.Name = "status7";
+            status7.Size = new Size(81, 25);
+            status7.TabIndex = 21;
+            status7.Text = "Buy: 10k";
             // 
             // label8
             // 
+            label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 15F);
             label8.Location = new Point(680, 404);
@@ -237,16 +252,93 @@
             label8.Text = "Collections";
             label8.Click += label8_Click;
             // 
-            // pictureBox9
+            // worker3
             // 
-            pictureBox9.BackColor = Color.Transparent;
-            pictureBox9.Image = Properties.Resources.common_default;
-            pictureBox9.Location = new Point(405, 102);
-            pictureBox9.Name = "pictureBox9";
-            pictureBox9.Size = new Size(85, 118);
-            pictureBox9.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox9.TabIndex = 23;
-            pictureBox9.TabStop = false;
+            worker3.BackColor = Color.Transparent;
+            worker3.Image = Properties.Resources.common_default;
+            worker3.Location = new Point(414, 94);
+            worker3.Name = "worker3";
+            worker3.Size = new Size(85, 118);
+            worker3.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker3.TabIndex = 23;
+            worker3.TabStop = false;
+            // 
+            // worker4
+            // 
+            worker4.BackColor = Color.Transparent;
+            worker4.Image = Properties.Resources.common_default;
+            worker4.Location = new Point(539, 94);
+            worker4.Name = "worker4";
+            worker4.Size = new Size(85, 118);
+            worker4.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker4.TabIndex = 24;
+            worker4.TabStop = false;
+            // 
+            // worker2
+            // 
+            worker2.BackColor = Color.Transparent;
+            worker2.Image = Properties.Resources.common_default;
+            worker2.Location = new Point(286, 94);
+            worker2.Name = "worker2";
+            worker2.Size = new Size(85, 118);
+            worker2.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker2.TabIndex = 25;
+            worker2.TabStop = false;
+            // 
+            // worker1
+            // 
+            worker1.BackColor = Color.Transparent;
+            worker1.Image = Properties.Resources.common_default;
+            worker1.Location = new Point(163, 94);
+            worker1.Name = "worker1";
+            worker1.Size = new Size(85, 118);
+            worker1.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker1.TabIndex = 26;
+            worker1.TabStop = false;
+            // 
+            // worker5
+            // 
+            worker5.BackColor = Color.Transparent;
+            worker5.Image = Properties.Resources.common_default;
+            worker5.Location = new Point(163, 226);
+            worker5.Name = "worker5";
+            worker5.Size = new Size(85, 118);
+            worker5.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker5.TabIndex = 27;
+            worker5.TabStop = false;
+            // 
+            // worker6
+            // 
+            worker6.BackColor = Color.Transparent;
+            worker6.Image = Properties.Resources.common_default;
+            worker6.Location = new Point(286, 226);
+            worker6.Name = "worker6";
+            worker6.Size = new Size(85, 118);
+            worker6.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker6.TabIndex = 28;
+            worker6.TabStop = false;
+            // 
+            // worker7
+            // 
+            worker7.BackColor = Color.Transparent;
+            worker7.Image = Properties.Resources.common_default;
+            worker7.Location = new Point(411, 226);
+            worker7.Name = "worker7";
+            worker7.Size = new Size(85, 118);
+            worker7.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker7.TabIndex = 29;
+            worker7.TabStop = false;
+            // 
+            // worker8
+            // 
+            worker8.BackColor = Color.Transparent;
+            worker8.Image = Properties.Resources.common_default;
+            worker8.Location = new Point(539, 226);
+            worker8.Name = "worker8";
+            worker8.Size = new Size(85, 118);
+            worker8.SizeMode = PictureBoxSizeMode.StretchImage;
+            worker8.TabIndex = 30;
+            worker8.TabStop = false;
             // 
             // Form3
             // 
@@ -254,60 +346,81 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
             ClientSize = new Size(800, 450);
-            Controls.Add(pictureBox9);
+            Controls.Add(status4);
+            Controls.Add(status5);
+            Controls.Add(status6);
+            Controls.Add(status7);
+            Controls.Add(status1);
+            Controls.Add(status2);
+            Controls.Add(status3);
+            Controls.Add(worker8);
+            Controls.Add(worker7);
+            Controls.Add(worker6);
+            Controls.Add(worker5);
+            Controls.Add(worker1);
+            Controls.Add(worker2);
+            Controls.Add(worker4);
+            Controls.Add(worker3);
             Controls.Add(label8);
-            Controls.Add(label7);
-            Controls.Add(label6);
-            Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
             Controls.Add(comboBox1);
-            Controls.Add(pictureBox8);
-            Controls.Add(pictureBox7);
-            Controls.Add(pictureBox6);
-            Controls.Add(pictureBox5);
-            Controls.Add(pictureBox4);
-            Controls.Add(pictureBox3);
-            Controls.Add(pictureBox2);
-            Controls.Add(pictureBox1);
+            Controls.Add(plot8);
+            Controls.Add(plot7);
+            Controls.Add(plot6);
+            Controls.Add(plot5);
+            Controls.Add(plot4);
+            Controls.Add(plot3);
+            Controls.Add(plot2);
+            Controls.Add(plot1);
             Name = "Form3";
             Text = "Form3";
             Load += Form3_Load;
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot4).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot5).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot6).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)plot8).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker4).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker5).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker6).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)worker8).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private ContextMenuStrip contextMenuStrip1;
-        private PictureBox pictureBox1;
-        private PictureBox pictureBox2;
-        private PictureBox pictureBox3;
-        private PictureBox pictureBox4;
-        private PictureBox pictureBox5;
-        private PictureBox pictureBox6;
-        private PictureBox pictureBox7;
-        private PictureBox pictureBox8;
+        private ContextMenuStrip settingsMenu;
+        private PictureBox plot1;
+        private PictureBox plot2;
+        private PictureBox plot3;
+        private PictureBox plot4;
+        private PictureBox plot5;
+        private PictureBox plot6;
+        private PictureBox plot7;
+        private PictureBox plot8;
         private ComboBox comboBox1;
-        private Label label1;
-        private Label label2;
-        private Label label3;
-        private Label label4;
-        private Label label5;
-        private Label label6;
-        private Label label7;
+        private Label status1;
+        private Label status2;
+        private Label status3;
+        private Label status4;
+        private Label status5;
+        private Label status6;
+        private Label status7;
         private Label label8;
-        private PictureBox pictureBox9;
+        private PictureBox worker3;
+        private PictureBox worker4;
+        private PictureBox worker2;
+        private PictureBox worker1;
+        private PictureBox worker5;
+        private PictureBox worker6;
+        private PictureBox worker7;
+        private PictureBox worker8;
     }
 }

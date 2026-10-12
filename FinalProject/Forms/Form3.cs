@@ -16,8 +16,20 @@ namespace FinalProject.Forms
         public Form3()
         {
             Worker[] fieldWorkers = new Worker[8];
-            Worker getStoreWork = new Worker(Worker.Type.Default, Worker.Rarity.Common); 
+            Worker getStoreWork = new Worker(Worker.Type.Default, Worker.Rarity.Common);
+           
             InitializeComponent();
+            worker1.Hide();
+            worker2.Hide();
+            worker3.Hide();
+            worker4.Hide();
+            worker5.Hide();
+            worker6.Hide();
+            worker7.Hide();
+            worker8.Hide();
+
+
+
         }
 
 
@@ -44,6 +56,7 @@ namespace FinalProject.Forms
             f1 = null;
             Show();
         }
+        // land plots
         private void pictureBox1_Click(object sender, EventArgs e)
         {
 
@@ -83,6 +96,7 @@ namespace FinalProject.Forms
         {
 
         }
+        // end of plots
 
         private void label8_Click(object sender, EventArgs e)
         {
@@ -106,5 +120,6 @@ namespace FinalProject.Forms
         {
 
         }
+
     }
 }

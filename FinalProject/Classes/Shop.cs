@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FinalProject;
+using System;
 using System.Windows.Forms;
 using static System.Drawing.Image;
 
@@ -27,5 +28,9 @@ public class Shop
         }
 
         return shopGrid;
+    }
+    public static void PurchaseWorker(Worker purchasedWorker, Worker getPurchaseWorker)
+    {
+
     }
 }

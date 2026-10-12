@@ -8,11 +8,16 @@ using System.Windows.Forms;
 
 namespace FinalProject.Forms
 {
+ 
     public partial class form4 : Form
     {
         public form4()
         {
+            this.Controls.Add(WorkerCollection.CreateProfile(Properties.Resources.placeholder));
             InitializeComponent();
         }
+
+
+        
     }
 }
