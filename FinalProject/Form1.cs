@@ -15,6 +15,7 @@ namespace FinalProject
         public Form1()
         {
             InitializeComponent();
+            this.Controls.Add(WorkerCollection.CreateProfile(Properties.Resources.placeholder));
 
         }
 

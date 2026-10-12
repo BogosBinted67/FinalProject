@@ -30,7 +30,7 @@ namespace FinalProject
         /// </summary>
         private void InitializeComponent()
         {
-            this.Controls.Add(WorkerCollection.CreateProfile(Properties.Resources.placeholder));
+            
 
             
             label1 = new Label();
