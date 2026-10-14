@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            settingsMenu = new ContextMenuStrip(components);
             plot1 = new PictureBox();
             plot2 = new PictureBox();
             plot3 = new PictureBox();
@@ -63,6 +62,15 @@
             shopMenu5 = new PictureBox();
             shopMenu6 = new PictureBox();
             timerLBL = new Label();
+            workerPrice1 = new Label();
+            workerPrice2 = new Label();
+            workerPrice3 = new Label();
+            workerPrice4 = new Label();
+            workerPrice5 = new Label();
+            workerPrice6 = new Label();
+            shopTimer = new System.Windows.Forms.Timer(components);
+            revGen = new System.Windows.Forms.Timer(components);
+            saveTimer = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)plot1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot3).BeginInit();
@@ -87,11 +95,6 @@
             ((System.ComponentModel.ISupportInitialize)shopMenu5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)shopMenu6).BeginInit();
             SuspendLayout();
-            // 
-            // settingsMenu
-            // 
-            settingsMenu.Name = "contextMenuStrip1";
-            settingsMenu.Size = new Size(61, 4);
             // 
             // plot1
             // 
@@ -329,7 +332,7 @@
             // 
             worker7.BackColor = Color.Transparent;
             worker7.Image = Properties.Resources.common_default;
-            worker7.Location = new Point(411, 226);
+            worker7.Location = new Point(414, 226);
             worker7.Name = "worker7";
             worker7.Size = new Size(85, 118);
             worker7.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -359,6 +362,7 @@
             // 
             // shopMenu1
             // 
+            shopMenu1.BackColor = SystemColors.GradientActiveCaption;
             shopMenu1.BorderStyle = BorderStyle.Fixed3D;
             shopMenu1.Image = Properties.Resources.common_default;
             shopMenu1.Location = new Point(197, 25);
@@ -371,6 +375,7 @@
             // 
             // shopMenu2
             // 
+            shopMenu2.BackColor = SystemColors.GradientActiveCaption;
             shopMenu2.BorderStyle = BorderStyle.Fixed3D;
             shopMenu2.Location = new Point(344, 25);
             shopMenu2.Name = "shopMenu2";
@@ -381,6 +386,8 @@
             // 
             // shopMenu3
             // 
+            shopMenu3.BackColor = SystemColors.GradientActiveCaption;
+            shopMenu3.BorderStyle = BorderStyle.Fixed3D;
             shopMenu3.Image = Properties.Resources.common_king;
             shopMenu3.Location = new Point(492, 25);
             shopMenu3.Name = "shopMenu3";
@@ -391,6 +398,8 @@
             // 
             // shopMenu4
             // 
+            shopMenu4.BackColor = SystemColors.GradientActiveCaption;
+            shopMenu4.BorderStyle = BorderStyle.Fixed3D;
             shopMenu4.Location = new Point(197, 236);
             shopMenu4.Name = "shopMenu4";
             shopMenu4.Size = new Size(118, 166);
@@ -400,6 +409,8 @@
             // 
             // shopMenu5
             // 
+            shopMenu5.BackColor = SystemColors.GradientActiveCaption;
+            shopMenu5.BorderStyle = BorderStyle.Fixed3D;
             shopMenu5.Location = new Point(344, 236);
             shopMenu5.Name = "shopMenu5";
             shopMenu5.Size = new Size(118, 166);
@@ -409,6 +420,8 @@
             // 
             // shopMenu6
             // 
+            shopMenu6.BackColor = SystemColors.GradientActiveCaption;
+            shopMenu6.BorderStyle = BorderStyle.Fixed3D;
             shopMenu6.Location = new Point(492, 236);
             shopMenu6.Name = "shopMenu6";
             shopMenu6.Size = new Size(118, 166);
@@ -419,11 +432,70 @@
             // timerLBL
             // 
             timerLBL.AutoSize = true;
-            timerLBL.Location = new Point(25, 417);
+            timerLBL.Location = new Point(716, 79);
             timerLBL.Name = "timerLBL";
-            timerLBL.Size = new Size(38, 15);
+            timerLBL.Size = new Size(41, 15);
             timerLBL.TabIndex = 38;
-            timerLBL.Text = "label1";
+            timerLBL.Text = "Timer:";
+            // 
+            // workerPrice1
+            // 
+            workerPrice1.AutoSize = true;
+            workerPrice1.Location = new Point(233, 194);
+            workerPrice1.Name = "workerPrice1";
+            workerPrice1.Size = new Size(38, 15);
+            workerPrice1.TabIndex = 39;
+            workerPrice1.Text = "label1";
+            // 
+            // workerPrice2
+            // 
+            workerPrice2.AutoSize = true;
+            workerPrice2.Location = new Point(377, 194);
+            workerPrice2.Name = "workerPrice2";
+            workerPrice2.Size = new Size(38, 15);
+            workerPrice2.TabIndex = 40;
+            workerPrice2.Text = "label1";
+            // 
+            // workerPrice3
+            // 
+            workerPrice3.AutoSize = true;
+            workerPrice3.Location = new Point(530, 197);
+            workerPrice3.Name = "workerPrice3";
+            workerPrice3.Size = new Size(38, 15);
+            workerPrice3.TabIndex = 41;
+            workerPrice3.Text = "label2";
+            // 
+            // workerPrice4
+            // 
+            workerPrice4.AutoSize = true;
+            workerPrice4.Location = new Point(233, 405);
+            workerPrice4.Name = "workerPrice4";
+            workerPrice4.Size = new Size(38, 15);
+            workerPrice4.TabIndex = 42;
+            workerPrice4.Text = "label3";
+            // 
+            // workerPrice5
+            // 
+            workerPrice5.AutoSize = true;
+            workerPrice5.Location = new Point(377, 405);
+            workerPrice5.Name = "workerPrice5";
+            workerPrice5.Size = new Size(38, 15);
+            workerPrice5.TabIndex = 43;
+            workerPrice5.Text = "label4";
+            // 
+            // workerPrice6
+            // 
+            workerPrice6.AutoSize = true;
+            workerPrice6.Location = new Point(530, 404);
+            workerPrice6.Name = "workerPrice6";
+            workerPrice6.Size = new Size(38, 15);
+            workerPrice6.TabIndex = 44;
+            workerPrice6.Text = "label5";
+            // 
+            // shopTimer
+            // 
+            shopTimer.Interval = 1000;
+            shopTimer.Tick += shopTimer_Tick;
             // 
             // Form3
             // 
@@ -431,6 +503,12 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
             ClientSize = new Size(800, 450);
+            Controls.Add(workerPrice6);
+            Controls.Add(workerPrice5);
+            Controls.Add(workerPrice4);
+            Controls.Add(workerPrice3);
+            Controls.Add(workerPrice2);
+            Controls.Add(workerPrice1);
             Controls.Add(timerLBL);
             Controls.Add(shopMenu6);
             Controls.Add(shopMenu5);
@@ -495,8 +573,6 @@
         }
 
         #endregion
-
-        private ContextMenuStrip settingsMenu;
         private PictureBox plot1;
         private PictureBox plot2;
         private PictureBox plot3;
@@ -530,5 +606,14 @@
         private PictureBox shopMenu5;
         private PictureBox shopMenu6;
         private Label timerLBL;
+        private Label workerPrice1;
+        private Label workerPrice2;
+        private Label workerPrice3;
+        private Label workerPrice4;
+        private Label workerPrice5;
+        private Label workerPrice6;
+        private System.Windows.Forms.Timer shopTimer;
+        private System.Windows.Forms.Timer revGen;
+        private System.Windows.Forms.Timer saveTimer;
     }
 }

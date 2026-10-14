@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
@@ -13,16 +14,22 @@ namespace FinalProject.Forms
 
         Form1 f1;
         form4 f4;
+        int click = 0;
+        int sCountdown = 180;
+        int shopReset = 180; // timer will increment every second
+
+        bool[] purchased = new bool[7];
+        Worker[] fieldWorkers = new Worker[8];
+        Worker getStoreWork = new Worker(Worker.Type.Default, Worker.Rarity.Common);
         public Form3()
         {
-            Worker[] fieldWorkers = new Worker[8];
-            Worker getStoreWork = new Worker(Worker.Type.Default, Worker.Rarity.Common);
 
+            
             InitializeComponent();
             HideWorker();
-            HideShop();
-
-
+            CloseShop();
+            shopTimer.Start();
+            
         }
 
 
@@ -49,7 +56,7 @@ namespace FinalProject.Forms
             f1 = null;
             Show();
         }
-        
+
         // end of plots
 
         private void label8_Click(object sender, EventArgs e)
@@ -72,14 +79,25 @@ namespace FinalProject.Forms
 
         private void Form3_Load(object sender, EventArgs e)
         {
-            
+
         }
 
         private void shopEnter_Click(object sender, EventArgs e)
         {
-            DisplayShop();
-            HidePlot();
-            HideWorker();
+
+
+            click++;
+            Debug.WriteLine("Shop Clicked: " + click);
+
+            if (click == 1)
+            {
+                OpenShop();
+            }
+            else if (click > 1)
+            {
+                CloseShop();
+                click = 0;
+            }
         }
 
 
@@ -147,5 +165,95 @@ namespace FinalProject.Forms
             plot8.Hide();
         }
         //to do hide labels but only if they haven't been purchased.
+        void HideStatus()
+        {
+            status1.Hide();
+            status2.Hide();
+            status3.Hide();
+            status4.Hide();
+            status5.Hide();
+            status6.Hide();
+            status7.Hide();
+        }
+        void DisplayStatus()
+        {
+            if (purchased[0] == false)
+            {
+                status1.Show();
+            }
+            if (purchased[1] == false)
+            {
+                status2.Show();
+            }
+            if (purchased[2] == false)
+            {
+                status3.Show();
+            }
+            if (purchased[3] == false)
+            {
+                status4.Show();
+            }
+            if (purchased[4] == false)
+            {
+                status5.Show();
+            }
+            if (purchased[5] == false)
+            {
+                status6.Show();
+            }
+            if (purchased[6] == false)
+            {
+                status7.Show();
+            }
+
+        }
+        void HidePrice()
+        {
+            workerPrice1.Hide();
+            workerPrice2.Hide();
+            workerPrice3.Hide();
+            workerPrice4.Hide();
+            workerPrice5.Hide();
+            workerPrice6.Hide();
+        }
+        void DisplayPrice()
+        {
+            workerPrice1.Show();
+            workerPrice2.Show();
+            workerPrice3.Show();
+            workerPrice4.Show();
+            workerPrice5.Show();
+            workerPrice6.Show();
+        }
+
+
+        void OpenShop()
+        {
+            DisplayShop();
+            HidePlot();
+            HideWorker();
+            HideStatus();
+            DisplayPrice();
+        }
+        void CloseShop()
+        {
+            HideShop();
+            DisplayPlot();
+            DisplayWorker();
+            DisplayStatus();
+            HidePrice();
+        }
+
+        private void shopTimer_Tick(object sender, EventArgs e)
+        {
+            TimeSpan t = TimeSpan.FromSeconds(sCountdown);
+            sCountdown--;
+            timerLBL.Text = $"Timer: {t.ToString(@"mm\:ss")}";
+            if (sCountdown <= 0)
+            {
+                Debug.WriteLine("Shop reset!");
+                sCountdown = shopReset;
+            }
+        }
     }
 }
