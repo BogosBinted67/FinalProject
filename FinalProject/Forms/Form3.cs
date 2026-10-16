@@ -55,7 +55,7 @@ namespace FinalProject.Forms
             status5.Text = field.PlotPrice[4].ToString("C", CultureInfo.GetCultureInfo("en-US"));
             status6.Text = field.PlotPrice[5].ToString("C", CultureInfo.GetCultureInfo("en-US"));
             status7.Text = field.PlotPrice[6].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-           
+
 
         }
 
@@ -511,7 +511,7 @@ namespace FinalProject.Forms
                     errorLBL.Text = "Worker already Purchased";
                 }
             }
-            else if (fieldWorkers.Count >= 6)
+            else if (fieldWorkers.Count >= 8)
             {
                 errorLBL.Text = "Full Capacity";
             }
@@ -575,33 +575,102 @@ namespace FinalProject.Forms
 
         private void status1_Click(object sender, EventArgs e)
         {
-            status1.Text = field.PlotPrice[0].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            status1.Text = field.PlotPrice[0].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            if (revenue >= field.PlotPrice[0])
+            {
+                plotPurchase[0] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[0];
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
+
         }
 
         private void status2_Click(object sender, EventArgs e)
         {
+            if (revenue >= field.PlotPrice[1])
+            {
+                plotPurchase[1] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[1];
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
 
         }
 
         private void status3_Click(object sender, EventArgs e)
         {
-
+            if (revenue >= field.PlotPrice[2])
+            {
+                plotPurchase[2] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[2];
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
         }
 
         private void status4_Click(object sender, EventArgs e)
         {
-
+            if (revenue >= field.PlotPrice[3])
+            {
+                plotPurchase[3] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[3];
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
         }
 
         private void status5_Click(object sender, EventArgs e)
         {
-
+            if (revenue >= field.PlotPrice[4])
+            {
+                plotPurchase[4] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[4];
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
         }
 
         private void status7_Click(object sender, EventArgs e)
         {
+            if (revenue >= field.PlotPrice[6])
+            {
+                plotPurchase[6] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[6];
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
+        }
 
+        private void status6_Click(object sender, EventArgs e)
+        {
+            if (revenue >= field.PlotPrice[5])
+            {
+                plotPurchase[5] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[5];
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
         }
     }
 }

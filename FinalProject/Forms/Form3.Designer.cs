@@ -246,6 +246,7 @@
             status6.Size = new Size(76, 25);
             status6.TabIndex = 20;
             status6.Text = "Buy:  6k";
+            status6.Click += status6_Click;
             // 
             // status7
             // 
