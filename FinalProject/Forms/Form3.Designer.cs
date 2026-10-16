@@ -372,17 +372,21 @@
             shopMenu1.TabIndex = 32;
             shopMenu1.TabStop = false;
             shopMenu1.Visible = false;
+            shopMenu1.Click += shopMenu1_Click;
             // 
             // shopMenu2
             // 
             shopMenu2.BackColor = SystemColors.GradientActiveCaption;
             shopMenu2.BorderStyle = BorderStyle.Fixed3D;
+            shopMenu2.Image = Properties.Resources.common_default;
             shopMenu2.Location = new Point(344, 25);
             shopMenu2.Name = "shopMenu2";
             shopMenu2.Size = new Size(118, 166);
+            shopMenu2.SizeMode = PictureBoxSizeMode.StretchImage;
             shopMenu2.TabIndex = 33;
             shopMenu2.TabStop = false;
             shopMenu2.Visible = false;
+            shopMenu2.Click += shopMenu2_Click;
             // 
             // shopMenu3
             // 
@@ -392,9 +396,11 @@
             shopMenu3.Location = new Point(492, 25);
             shopMenu3.Name = "shopMenu3";
             shopMenu3.Size = new Size(118, 166);
+            shopMenu3.SizeMode = PictureBoxSizeMode.StretchImage;
             shopMenu3.TabIndex = 34;
             shopMenu3.TabStop = false;
             shopMenu3.Visible = false;
+            shopMenu3.Click += shopMenu3_Click;
             // 
             // shopMenu4
             // 
@@ -403,9 +409,11 @@
             shopMenu4.Location = new Point(197, 236);
             shopMenu4.Name = "shopMenu4";
             shopMenu4.Size = new Size(118, 166);
+            shopMenu4.SizeMode = PictureBoxSizeMode.StretchImage;
             shopMenu4.TabIndex = 35;
             shopMenu4.TabStop = false;
             shopMenu4.Visible = false;
+            shopMenu4.Click += shopMenu4_Click;
             // 
             // shopMenu5
             // 
@@ -414,9 +422,11 @@
             shopMenu5.Location = new Point(344, 236);
             shopMenu5.Name = "shopMenu5";
             shopMenu5.Size = new Size(118, 166);
+            shopMenu5.SizeMode = PictureBoxSizeMode.StretchImage;
             shopMenu5.TabIndex = 36;
             shopMenu5.TabStop = false;
             shopMenu5.Visible = false;
+            shopMenu5.Click += shopMenu5_Click;
             // 
             // shopMenu6
             // 
@@ -425,9 +435,11 @@
             shopMenu6.Location = new Point(492, 236);
             shopMenu6.Name = "shopMenu6";
             shopMenu6.Size = new Size(118, 166);
+            shopMenu6.SizeMode = PictureBoxSizeMode.StretchImage;
             shopMenu6.TabIndex = 37;
             shopMenu6.TabStop = false;
             shopMenu6.Visible = false;
+            shopMenu6.Click += shopMenu6_Click;
             // 
             // timerLBL
             // 
@@ -496,6 +508,16 @@
             // 
             shopTimer.Interval = 1000;
             shopTimer.Tick += shopTimer_Tick;
+            // 
+            // revGen
+            // 
+            revGen.Interval = 1000;
+            revGen.Tick += revGen_Tick;
+            // 
+            // saveTimer
+            // 
+            saveTimer.Interval = 1000;
+            saveTimer.Tick += saveTimer_Tick;
             // 
             // Form3
             // 

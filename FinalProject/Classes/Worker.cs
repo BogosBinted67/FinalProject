@@ -48,6 +48,9 @@
         public Rarity WorkerRarity { get; set; } = Rarity.Common;
         double moneyprod;
         double sellvalue;
+
+        double cost;
+        bool[] collected = new bool[35];
         Image workersprite;
 
         public Worker(Type type, Rarity rarity)
@@ -55,6 +58,7 @@
             this.WorkerType = type;
             this.WorkerRarity = rarity;
         }
+        
         public double MoneyProd
         {
             get
@@ -71,6 +75,25 @@
                 return sellvalue;
             }
         }
+        public double Cost
+        {
+            get
+            {
+                cost = CalculateMoney(WorkerType, WorkerRarity) * 1.2;
+                return cost;
+            }
+        }
+        public bool[] Collected
+        {
+            get
+            {
+                int i = GetCollected(WorkerType, WorkerRarity);
+                collected[i] = true;
+                return collected;
+            }
+        }
+        
+
         public Image WorkerSprite
         {
             get
@@ -293,7 +316,166 @@
             }
             return sprite;
         }
-    }
+        private int GetCollected(Type workertype, Rarity workerrarity)
+        {
+            int workerIndex = 0;
+            switch (workerrarity)
+            {
+                case Rarity.Common:
+                    if (workertype == Type.Default)
+                    {
+                        workerIndex = 0; 
+                    }
+                    else if (workertype == Type.Propeller)
+                    {
+                        return workerIndex = 1;
+                    }
+                    else if (workertype == Type.Farmer)
+                    {
+                        return workerIndex = 2;
+                    }
+                    else if (workertype == Type.Racer)
+                    {
+                        return workerIndex = 3;
+                    }
+                    else if (workertype == Type.Spy)
+                    {
+                        return workerIndex = 4;
+                    }
+                    else if (workertype == Type.Pop)
+                    {
+                        return workerIndex = 5;
+                    }
+                    else if (workertype == Type.King)
+                    {
+                        return workerIndex = 6;
+                    }
+                    break;
+                case Rarity.Uncommon:
+                    if (workertype == Type.Default)
+                    {
+                        return workerIndex = 7;
+                    }
+                    else if (workertype == Type.Propeller)
+                    {
+                        return workerIndex = 8;
+                    }
+                    else if (workertype == Type.Farmer)
+                    {
+                        return workerIndex = 9;
+                    }
+                    else if (workertype == Type.Racer)
+                    {
+                        return workerIndex = 10;
+                    }
+                    else if (workertype == Type.Spy)
+                    {
+                        return workerIndex = 11;
+                    }
+                    else if (workertype == Type.Pop)
+                    {
+                        return workerIndex = 12;
+                    }
+                    else if (workertype == Type.King)
+                    {
+                        return workerIndex = 13;
+                    }
+                    break;
+                case Rarity.Rare:
+                    if (workertype == Type.Default)
+                    {
+                        return workerIndex = 14;
+                    }
+                    else if (workertype == Type.Propeller)
+                    {
+                        return workerIndex = 15;
+                    }
+                    else if (workertype == Type.Farmer)
+                    {
+                        return workerIndex = 16;
+                    }
+                    else if (workertype == Type.Racer)
+                    {
+                        return workerIndex = 17;
+                    }
+                    else if (workertype == Type.Spy)
+                    {
+                        return workerIndex = 18;
+                    }
+                    else if (workertype == Type.Pop)
+                    {
+                        return workerIndex = 19;
+                    }
+                    else if (workertype == Type.King)
+                    {
+                        return workerIndex = 20;
+                    }
+                    break;
+                case Rarity.Epic:
+                    if (workertype == Type.Default)
+                    {
+                        return workerIndex = 21;
+                    }
+                    else if (workertype == Type.Propeller)
+                    {
+                        return workerIndex = 22;
+                    }
+                    else if (workertype == Type.Farmer)
+                    {
+                        return workerIndex = 23;
+                    }
+                    else if (workertype == Type.Racer)
+                    {
+                        return workerIndex = 24;
+                    }
+                    else if (workertype == Type.Spy)
+                    {
+                        return workerIndex = 25;
+                    }
+                    else if (workertype == Type.Pop)
+                    {
+                        return workerIndex = 26;
+                    }
+                    else if (workertype == Type.King)
+                    {
+                        return workerIndex = 27;
+                    }
+                    break;
+                case Rarity.Legendary:
+                    if (workertype == Type.Default)
+                    {
+                        return workerIndex = 28;
+                    }
+                    else if (workertype == Type.Propeller)
+                    {
+                        return workerIndex = 29;
+                    }
+                    else if (workertype == Type.Farmer)
+                    {
+                        return workerIndex = 30;
+                    }
+                    else if (workertype == Type.Racer)
+                    {
+                        return workerIndex = 31;
+                    }
+                    else if (workertype == Type.Spy)
+                    {
+                        return workerIndex = 32;
+                    }
+                    else if (workertype == Type.Pop)
+                    {
+                        return workerIndex = 33;
+                    }
+                    else if (workertype == Type.King)
+                    {
+                        workerIndex = 34;
+                    }
+                    break;
 
+            }
+            return workerIndex;
+        }
+    }
+    
 
 }

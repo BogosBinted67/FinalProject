@@ -28,145 +28,132 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            contextMenuStrip1 = new ContextMenuStrip(components);
-            contextMenuStrip2 = new ContextMenuStrip(components);
-            textBox1 = new TextBox();
-            label4 = new Label();
-            textBox2 = new TextBox();
-            textBox3 = new TextBox();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            file1LBL = new Label();
+            file2LBL = new Label();
+            file3LBL = new Label();
+            file1TXTBX = new TextBox();
+            errorLBL = new Label();
+            file2TXTBX = new TextBox();
+            file3TXTBX = new TextBox();
+            file1BUT = new Button();
+            file2BUT = new Button();
+            file3BUT = new Button();
             SuspendLayout();
             // 
-            // label1
+            // file1LBL
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 30F);
-            label1.Location = new Point(298, 91);
-            label1.Name = "label1";
-            label1.Size = new Size(169, 54);
-            label1.TabIndex = 0;
-            label1.Text = "No Data";
-            label1.TextAlign = ContentAlignment.MiddleCenter;
-            label1.Click += label1_Click;
+            file1LBL.AutoSize = true;
+            file1LBL.Font = new Font("Segoe UI", 30F);
+            file1LBL.Location = new Point(161, 89);
+            file1LBL.Name = "file1LBL";
+            file1LBL.Size = new Size(169, 54);
+            file1LBL.TabIndex = 0;
+            file1LBL.Text = "No Data";
+            file1LBL.TextAlign = ContentAlignment.MiddleCenter;
+            file1LBL.Click += label1_Click;
             // 
-            // label2
+            // file2LBL
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 30F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(298, 174);
-            label2.Name = "label2";
-            label2.Size = new Size(169, 54);
-            label2.TabIndex = 1;
-            label2.Text = "No Data";
-            label2.Click += label2_Click;
+            file2LBL.AutoSize = true;
+            file2LBL.Font = new Font("Segoe UI", 30F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            file2LBL.Location = new Point(161, 172);
+            file2LBL.Name = "file2LBL";
+            file2LBL.Size = new Size(169, 54);
+            file2LBL.TabIndex = 1;
+            file2LBL.Text = "No Data";
+            file2LBL.Click += label2_Click;
             // 
-            // label3
+            // file3LBL
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 30F);
-            label3.Location = new Point(298, 262);
-            label3.Name = "label3";
-            label3.Size = new Size(169, 54);
-            label3.TabIndex = 2;
-            label3.Text = "No Data";
-            label3.Click += label3_Click;
-            // 
-            // contextMenuStrip1
-            // 
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(61, 4);
-            // 
-            // contextMenuStrip2
-            // 
-            contextMenuStrip2.Name = "contextMenuStrip2";
-            contextMenuStrip2.Size = new Size(61, 4);
+            file3LBL.AutoSize = true;
+            file3LBL.Font = new Font("Segoe UI", 30F);
+            file3LBL.Location = new Point(161, 260);
+            file3LBL.Name = "file3LBL";
+            file3LBL.Size = new Size(169, 54);
+            file3LBL.TabIndex = 2;
+            file3LBL.Text = "No Data";
+            file3LBL.Click += label3_Click;
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(463, 110);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(224, 23);
-            textBox1.TabIndex = 3;
-            textBox1.TextChanged += textBox1_TextChanged;
-            textBox1.KeyDown += textBox1_KeyDown;
+            file1TXTBX.Location = new Point(326, 108);
+            file1TXTBX.Name = "textBox1";
+            file1TXTBX.Size = new Size(224, 23);
+            file1TXTBX.TabIndex = 3;
+            file1TXTBX.TextChanged += textBox1_TextChanged;
+            file1TXTBX.KeyDown += textBox1_KeyDown;
             // 
             // label4
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(368, 49);
-            label4.Name = "label4";
-            label4.Size = new Size(0, 15);
-            label4.TabIndex = 4;
+            errorLBL.AutoSize = true;
+            errorLBL.Location = new Point(368, 49);
+            errorLBL.Name = "label4";
+            errorLBL.Size = new Size(0, 15);
+            errorLBL.TabIndex = 4;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(463, 193);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(224, 23);
-            textBox2.TabIndex = 5;
-            textBox2.TextChanged += textBox2_TextChanged;
-            textBox2.KeyDown += textBox2_KeyDown;
+            file2TXTBX.Location = new Point(326, 191);
+            file2TXTBX.Name = "textBox2";
+            file2TXTBX.Size = new Size(224, 23);
+            file2TXTBX.TabIndex = 5;
+            file2TXTBX.TextChanged += textBox2_TextChanged;
+            file2TXTBX.KeyDown += textBox2_KeyDown;
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(463, 280);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(224, 23);
-            textBox3.TabIndex = 6;
-            textBox3.TextChanged += textBox3_TextChanged;
-            textBox3.KeyDown += textBox3_KeyDown;
+            file3TXTBX.Location = new Point(326, 278);
+            file3TXTBX.Name = "textBox3";
+            file3TXTBX.Size = new Size(224, 23);
+            file3TXTBX.TabIndex = 6;
+            file3TXTBX.TextChanged += textBox3_TextChanged;
+            file3TXTBX.KeyDown += textBox3_KeyDown;
             // 
             // button1
             // 
-            button1.Location = new Point(693, 110);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 7;
-            button1.Text = "Submit";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            file1BUT.Location = new Point(556, 108);
+            file1BUT.Name = "button1";
+            file1BUT.Size = new Size(75, 23);
+            file1BUT.TabIndex = 7;
+            file1BUT.Text = "Submit";
+            file1BUT.UseVisualStyleBackColor = true;
+            file1BUT.Click += button1_Click;
             // 
             // button2
             // 
-            button2.Location = new Point(693, 193);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 8;
-            button2.Text = "Submit";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            file2BUT.Location = new Point(556, 191);
+            file2BUT.Name = "button2";
+            file2BUT.Size = new Size(75, 23);
+            file2BUT.TabIndex = 8;
+            file2BUT.Text = "Submit";
+            file2BUT.UseVisualStyleBackColor = true;
+            file2BUT.Click += button2_Click;
             // 
             // button3
             // 
-            button3.Location = new Point(693, 280);
-            button3.Name = "button3";
-            button3.Size = new Size(75, 23);
-            button3.TabIndex = 9;
-            button3.Text = "Submit";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += button3_Click;
+            file3BUT.Location = new Point(556, 278);
+            file3BUT.Name = "button3";
+            file3BUT.Size = new Size(75, 23);
+            file3BUT.TabIndex = 9;
+            file3BUT.Text = "Submit";
+            file3BUT.UseVisualStyleBackColor = true;
+            file3BUT.Click += button3_Click;
             // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(textBox3);
-            Controls.Add(textBox2);
-            Controls.Add(label4);
-            Controls.Add(textBox1);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(file3BUT);
+            Controls.Add(file2BUT);
+            Controls.Add(file1BUT);
+            Controls.Add(file3TXTBX);
+            Controls.Add(file2TXTBX);
+            Controls.Add(errorLBL);
+            Controls.Add(file1TXTBX);
+            Controls.Add(file3LBL);
+            Controls.Add(file2LBL);
+            Controls.Add(file1LBL);
             Name = "Form2";
             Text = "Form2";
             KeyDown += textBox1_KeyDown;
@@ -176,17 +163,15 @@
 
         #endregion
 
-        private Label label1;
-        private Label label2;
-        private Label label3;
-        private ContextMenuStrip contextMenuStrip1;
-        private ContextMenuStrip contextMenuStrip2;
-        private TextBox textBox1;
-        private Label label4;
-        private TextBox textBox2;
-        private TextBox textBox3;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Label file1LBL;
+        private Label file2LBL;
+        private Label file3LBL;
+        private TextBox file1TXTBX;
+        private Label errorLBL;
+        private TextBox file2TXTBX;
+        private TextBox file3TXTBX;
+        private Button file1BUT;
+        private Button file2BUT;
+        private Button file3BUT;
     }
 }

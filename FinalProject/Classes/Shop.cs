@@ -5,10 +5,9 @@ using static System.Drawing.Image;
 
 public class Shop
 {
-
-	
-	// TODO: Fix the shop grid its displaying only 4 items vertically.
-	public static Control[] DrawShop(Image workerimage)
+    
+    // TODO: Fix the shop grid its displaying only 4 items vertically.
+    public static Control[] DrawShop(Image workerimage)
 	{
         int size = 6;
         
@@ -29,8 +28,27 @@ public class Shop
 
         return shopGrid;
     }
-    public static void PurchaseWorker(Worker purchasedWorker, Worker getPurchaseWorker)
+    public Worker Tutorial(Worker tutorialWorker)
     {
+        tutorialWorker.WorkerType = Worker.Type.Default;
+        tutorialWorker.WorkerRarity = Worker.Rarity.Common;
+        return tutorialWorker;
+    }
+    public static Worker RandomizeWorker(Worker ShopWorker)
+    {
+        int ranType = Random.Shared.Next(0, 6);
+        int ranRarity = Random.Shared.Next(0, 4);
 
+        ShopWorker.WorkerType = (Worker.Type)ranType;
+        ShopWorker.WorkerRarity = (Worker.Rarity) ranRarity;
+
+        return ShopWorker;
+    }
+    public static Worker PurchaseWorker(Worker setFieldWorker, Worker getPurchasedWorker)
+    {
+        setFieldWorker.WorkerRarity = getPurchasedWorker.WorkerRarity;
+        setFieldWorker.WorkerType = getPurchasedWorker.WorkerType;
+
+        return setFieldWorker;
     }
 }

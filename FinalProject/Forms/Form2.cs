@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Text.Json;
 using System.Windows.Forms;
 
 namespace FinalProject.Forms
@@ -18,20 +19,21 @@ namespace FinalProject.Forms
         public Form2()
         {
             InitializeComponent();
-            textBox1.Hide();
-            button1.Hide();
-            textBox2.Hide();
-            button2.Hide();
-            textBox3.Hide();
-            button3.Hide();
+            file1TXTBX.Hide();
+            file1BUT.Hide();
+            file2TXTBX.Hide();
+            file2BUT.Hide();
+            file3TXTBX.Hide();
+            file3BUT.Hide();
+
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
             if (fOne == false)
             {
-                textBox1.Show();
-                button1.Show();
+                file1TXTBX.Show();
+                file1BUT.Show();
             }
             else
             {
@@ -44,8 +46,8 @@ namespace FinalProject.Forms
         {
             if (fTwo == false)
             {
-                textBox2.Show();
-                button2.Show();
+                file2TXTBX.Show();
+                file2BUT.Show();
             }
             else
             {
@@ -58,8 +60,8 @@ namespace FinalProject.Forms
         {
             if (fThree == false)
             {
-                textBox3.Show();
-                button3.Show();
+                file3TXTBX.Show();
+                file3BUT.Show();
             }
             else
             {
@@ -87,7 +89,8 @@ namespace FinalProject.Forms
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            label1.Text = textBox1.Text;
+            file1LBL.Text = file1TXTBX.Text;
+            
         }
 
         private void textBox1_KeyDown(object sender, KeyEventArgs e)
@@ -95,7 +98,6 @@ namespace FinalProject.Forms
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-
                 button1_Click(this, new EventArgs());
             }
         }
@@ -103,22 +105,24 @@ namespace FinalProject.Forms
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(textBox1.Text))
+            if (!string.IsNullOrEmpty(file1TXTBX.Text))
 
             {
-                textBox1.Hide();
-                button1.Hide();
+                file1TXTBX.Hide();
+                file1BUT.Hide();
+                GameManager.FileName1 = file1TXTBX.Text;
+                //set this for file one and vice versa for the others.
                 fOne = true;
                 GoToForm3();
             }
             else
             {
-                label4.Text = "Filename can't be empty!";
+                errorLBL.Text = "Filename can't be empty!";
             }
         }
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
-            label2.Text = textBox2.Text;
+            file2LBL.Text = file2TXTBX.Text;
         }
         private void textBox2_KeyDown(object sender, KeyEventArgs e)
         {
@@ -131,22 +135,23 @@ namespace FinalProject.Forms
         }
         private void button2_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(textBox2.Text))
+            if (!string.IsNullOrEmpty(file2TXTBX.Text))
 
             {
-                textBox2.Hide();
-                button2.Hide();
+                file2TXTBX.Hide();
+                file2BUT.Hide();
+                GameManager.FileName2 = file1TXTBX.Text;
                 fTwo = true;
                 GoToForm3();
             }
             else
             {
-                label4.Text = "Filename can't be empty!";
+                errorLBL.Text = "Filename can't be empty!";
             }
         }
         private void textBox3_TextChanged(object sender, EventArgs e)
         {
-            label3.Text = textBox3.Text;
+            file3LBL.Text = file3TXTBX.Text;
         }
         private void textBox3_KeyDown(object sender, KeyEventArgs e)
         {
@@ -159,21 +164,28 @@ namespace FinalProject.Forms
         }
         private void button3_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(textBox3.Text))
+            if (!string.IsNullOrEmpty(file3TXTBX.Text))
 
             {
-                textBox3.Hide();
-                button3.Hide();
+                file3TXTBX.Hide();
+                file3BUT.Hide();
+                GameManager.FileName3 = file1TXTBX.Text;
                 fThree = true;
                 GoToForm3();
             }
             else
             {
-                label4.Text = "Filename can't be empty!";
+                errorLBL.Text = "Filename can't be empty!";
             }
         }
+        JsonSerializerOptions options = new JsonSerializerOptions
+        {
+            WriteIndented = true
+        };
+        void LoadData()
+        {
 
-        
+        }
     }
 
 }

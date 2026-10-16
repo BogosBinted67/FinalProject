@@ -4,8 +4,11 @@ using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.Text;
+using System.Text.Json;
 using System.Windows.Forms;
+using static System.Windows.Forms.Design.AxImporter;
 
 namespace FinalProject.Forms
 {
@@ -15,21 +18,34 @@ namespace FinalProject.Forms
         Form1 f1;
         form4 f4;
         int click = 0;
-        int sCountdown = 180;
+        int sCountdown = 10;//180
         int shopReset = 180; // timer will increment every second
+        int saveTime = 5;
+        int saveTick = 0;
+        int plotCount = 0;
+        double revenue = 0;
+        int rebirth = 0;
+        public double multiplier = 1.0;
+        bool completedTutorial = false;
+        bool[] plotPurchase = new bool[7];
+        bool[] shopPurchased = new bool[6];
 
-        bool[] purchased = new bool[7];
-        Worker[] fieldWorkers = new Worker[8];
-        Worker getStoreWork = new Worker(Worker.Type.Default, Worker.Rarity.Common);
+        List<Worker> fieldWorkers = new List<Worker>();
+        List<Worker> shopWorkers = new List<Worker>();
+        
         public Form3()
         {
 
-            
+
             InitializeComponent();
             HideWorker();
             CloseShop();
-            shopTimer.Start();
-            
+            for (int i = 0; i < 8; i++)
+            {
+               Worker worker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
+               fieldWorkers.Add(worker);
+            }
+
         }
 
 
@@ -68,6 +84,8 @@ namespace FinalProject.Forms
             }
 
             f4.Show(this);
+            shopTimer.Stop();
+            revGen.Stop();
             this.Hide();
         }
 
@@ -79,12 +97,14 @@ namespace FinalProject.Forms
 
         private void Form3_Load(object sender, EventArgs e)
         {
+            shopTimer.Start();
+            revGen.Start();
 
+            //set values when the file is loaded in.
         }
 
         private void shopEnter_Click(object sender, EventArgs e)
         {
-
 
             click++;
             Debug.WriteLine("Shop Clicked: " + click);
@@ -134,13 +154,32 @@ namespace FinalProject.Forms
         void DisplayWorker()
         {
             worker1.Show();
-            worker2.Show();
-            worker3.Show();
-            worker4.Show();
-            worker5.Show();
-            worker6.Show();
-            worker7.Show();
-            worker8.Show();
+            if (plotPurchase[0] == true)
+            {
+                worker2.Show();
+            }
+            if (plotPurchase[1] == true)
+            {
+                worker3.Show();
+            }
+            if (plotPurchase[2] == true)
+            {
+                worker4.Show();
+            }
+            if (plotPurchase[3] == true)
+            {
+                worker5.Show();
+            }
+            if (plotPurchase[4] == true)
+            {
+                worker6.Show();
+            }
+            if (plotPurchase[5] == true)
+            {
+                worker7.Show();
+            }
+            if (plotPurchase[6] == true)
+                worker8.Show();
         }
         void DisplayPlot()
         {
@@ -177,31 +216,31 @@ namespace FinalProject.Forms
         }
         void DisplayStatus()
         {
-            if (purchased[0] == false)
+            if (plotPurchase[0] == false)
             {
                 status1.Show();
             }
-            if (purchased[1] == false)
+            if (plotPurchase[1] == false)
             {
                 status2.Show();
             }
-            if (purchased[2] == false)
+            if (plotPurchase[2] == false)
             {
                 status3.Show();
             }
-            if (purchased[3] == false)
+            if (plotPurchase[3] == false)
             {
                 status4.Show();
             }
-            if (purchased[4] == false)
+            if (plotPurchase[4] == false)
             {
                 status5.Show();
             }
-            if (purchased[5] == false)
+            if (plotPurchase[5] == false)
             {
                 status6.Show();
             }
-            if (purchased[6] == false)
+            if (plotPurchase[6] == false)
             {
                 status7.Show();
             }
@@ -252,8 +291,102 @@ namespace FinalProject.Forms
             if (sCountdown <= 0)
             {
                 Debug.WriteLine("Shop reset!");
-                sCountdown = shopReset;
+                ShopReset();
+                sCountdown = 10;//shopReset;
             }
+        }
+
+        private void revGen_Tick(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void saveTimer_Tick(object sender, EventArgs e)
+        {
+            saveTick++;
+            if (saveTick == saveTime)
+            {
+                // save the amount of money generated
+                // save what workers are in plots
+                // save any powerups you have 
+                // save rebirth
+                
+            }
+
+        }
+
+        void SaveData(int fileID)
+        {
+            string filePath = Path.Combine(Application.StartupPath, $"file{fileID}.json");
+            //string json = JsonSerializer.Serialize(SaveMoney., options);
+            //File.WriteAllText(filepath,)
+        }
+
+        private void shopMenu1_Click(object sender, EventArgs e)
+        {
+            shopPurchased[0] = true;
+            completedTutorial = true;
+
+        }
+
+        private void shopMenu2_Click(object sender, EventArgs e)
+        {
+            shopPurchased[1] = true;
+
+        }
+
+        private void shopMenu3_Click(object sender, EventArgs e)
+        {
+            shopPurchased[2] = true;
+        }
+
+        private void shopMenu4_Click(object sender, EventArgs e)
+        {
+            shopPurchased[3] = true;
+        }
+
+        private void shopMenu5_Click(object sender, EventArgs e)
+        {
+            shopPurchased[4] = true;
+        }
+
+        private void shopMenu6_Click(object sender, EventArgs e)
+        {
+            shopPurchased[5] = true;
+            
+        }
+        void ShopReset()
+        {
+            if (shopWorkers.Count == 6)
+            {
+                shopWorkers.Clear();
+            }
+            for (int i = 0; i < 6; i++)
+            {
+                Worker shopWorker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
+                Shop.RandomizeWorker(shopWorker);
+                shopWorkers.Add(shopWorker);
+            }
+            shopMenu1.Image = shopWorkers[0].WorkerSprite;
+            workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            shopMenu2.Image = shopWorkers[1].WorkerSprite;
+            workerPrice2.Text = shopWorkers[1].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            shopMenu3.Image = shopWorkers[2].WorkerSprite;
+            workerPrice3.Text = shopWorkers[2].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            shopMenu4.Image = shopWorkers[3].WorkerSprite;
+            workerPrice4.Text = shopWorkers[3].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            shopMenu5.Image = shopWorkers[4].WorkerSprite;
+            workerPrice5.Text = shopWorkers[4].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            shopMenu6.Image = shopWorkers[5].WorkerSprite;
+            workerPrice6.Text = shopWorkers[5].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
         }
     }
 }
+
+
+
+
+
+
+
+
