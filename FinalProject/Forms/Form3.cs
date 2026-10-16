@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FinalProject.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -18,33 +19,43 @@ namespace FinalProject.Forms
         Form1 f1;
         form4 f4;
         int click = 0;
-        int sCountdown = 10;//180
+        int sCountdown = 5;
         int shopReset = 180; // timer will increment every second
         int saveTime = 5;
         int saveTick = 0;
+        int revTick = 0;
         int plotCount = 0;
-        double revenue = 0;
+        double revenue = 1000;
         int rebirth = 0;
         public double multiplier = 1.0;
         bool completedTutorial = false;
+        int tutFlag = 0;
         bool[] plotPurchase = new bool[7];
         bool[] shopPurchased = new bool[6];
 
+        bool[] plotOccupancy = new bool[8];
+
         List<Worker> fieldWorkers = new List<Worker>();
         List<Worker> shopWorkers = new List<Worker>();
-        
+        new Field field = new Field();
+
         public Form3()
         {
 
 
             InitializeComponent();
+            errorLBL.Text = string.Empty;
             HideWorker();
             CloseShop();
-            for (int i = 0; i < 8; i++)
-            {
-               Worker worker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
-               fieldWorkers.Add(worker);
-            }
+            TutorialStartup();
+            status1.Text = field.PlotPrice[0].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status2.Text = field.PlotPrice[1].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status3.Text = field.PlotPrice[2].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status4.Text = field.PlotPrice[3].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status5.Text = field.PlotPrice[4].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status6.Text = field.PlotPrice[5].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status7.Text = field.PlotPrice[6].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+           
 
         }
 
@@ -97,8 +108,13 @@ namespace FinalProject.Forms
 
         private void Form3_Load(object sender, EventArgs e)
         {
-            shopTimer.Start();
+            if (completedTutorial == true)
+            {
+                shopTimer.Start();
+            }
+
             revGen.Start();
+            Debug.WriteLine("revGen Start!");
 
             //set values when the file is loaded in.
         }
@@ -153,7 +169,10 @@ namespace FinalProject.Forms
         }
         void DisplayWorker()
         {
-            worker1.Show();
+            if (completedTutorial == true)
+            {
+                worker1.Show();
+            }
             if (plotPurchase[0] == true)
             {
                 worker2.Show();
@@ -286,19 +305,40 @@ namespace FinalProject.Forms
         private void shopTimer_Tick(object sender, EventArgs e)
         {
             TimeSpan t = TimeSpan.FromSeconds(sCountdown);
-            sCountdown--;
-            timerLBL.Text = $"Timer: {t.ToString(@"mm\:ss")}";
-            if (sCountdown <= 0)
+            if (completedTutorial == true)
             {
-                Debug.WriteLine("Shop reset!");
-                ShopReset();
-                sCountdown = 10;//shopReset;
+                sCountdown--;
+                timerLBL.Text = $"Timer: {t.ToString(@"mm\:ss")}";
+                if (sCountdown <= 0)
+                {
+                    Debug.WriteLine("Shop reset!");
+                    ShopReset();
+                    sCountdown = shopReset;//shopReset;
+                }
             }
+
         }
 
         private void revGen_Tick(object sender, EventArgs e)
         {
-            
+            revTick++;
+            double workerRev = 0;
+            if (fieldWorkers.Count > 0)
+            {
+                foreach (Worker worker in fieldWorkers)
+                {
+                    workerRev += worker.MoneyProd;
+                }
+            }
+            if (revTick >= 1)
+            {
+                revenue += (workerRev * multiplier);
+
+                DisplayRevenue(ref revenue);
+                revenueLBL.Refresh();
+                revTick = 0;
+            }
+
         }
 
         private void saveTimer_Tick(object sender, EventArgs e)
@@ -310,7 +350,7 @@ namespace FinalProject.Forms
                 // save what workers are in plots
                 // save any powerups you have 
                 // save rebirth
-                
+
             }
 
         }
@@ -324,36 +364,95 @@ namespace FinalProject.Forms
 
         private void shopMenu1_Click(object sender, EventArgs e)
         {
-            shopPurchased[0] = true;
-            completedTutorial = true;
+
+            CheckBalance(ref revenue, fieldWorkers.Count);
+            if (completedTutorial == false)
+            {
+
+                completedTutorial = true;
+                shopTimer.Start();
+            }
+            else
+            {
+                CheckBalance(ref revenue, fieldWorkers.Count - 1);
+            }
+            if (shopPurchased[0])
+            {
+                workerPrice1.Text = "SOLD";
+            }
+
 
         }
 
         private void shopMenu2_Click(object sender, EventArgs e)
         {
-            shopPurchased[1] = true;
+            if (completedTutorial == true)
+            {
+                CheckBalance(ref revenue, fieldWorkers.Count);
+                if (shopPurchased[1])
+                {
+                    workerPrice2.Text = "SOLD";
+                }
+
+            }
 
         }
 
         private void shopMenu3_Click(object sender, EventArgs e)
         {
-            shopPurchased[2] = true;
+            if (completedTutorial == true)
+            {
+                CheckBalance(ref revenue, fieldWorkers.Count);
+                if (shopPurchased[2])
+                {
+                    workerPrice3.Text = "SOLD";
+                }
+
+            }
+
         }
 
         private void shopMenu4_Click(object sender, EventArgs e)
         {
-            shopPurchased[3] = true;
+            if (completedTutorial == true)
+            {
+                CheckBalance(ref revenue, fieldWorkers.Count);
+                if (shopPurchased[3])
+                {
+                    workerPrice4.Text = "SOLD";
+                }
+
+            }
+
         }
 
         private void shopMenu5_Click(object sender, EventArgs e)
         {
-            shopPurchased[4] = true;
+            if (completedTutorial == true)
+            {
+                CheckBalance(ref revenue, fieldWorkers.Count);
+                if (shopPurchased[4])
+                {
+                    workerPrice5.Text = "SOLD";
+                }
+
+            }
+
         }
 
         private void shopMenu6_Click(object sender, EventArgs e)
         {
-            shopPurchased[5] = true;
-            
+            if (completedTutorial == true)
+            {
+                CheckBalance(ref revenue, fieldWorkers.Count);
+                if (shopPurchased[5])
+                {
+                    workerPrice6.Text = "SOLD";
+                }
+
+            }
+
+
         }
         void ShopReset()
         {
@@ -366,6 +465,7 @@ namespace FinalProject.Forms
                 Worker shopWorker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
                 Shop.RandomizeWorker(shopWorker);
                 shopWorkers.Add(shopWorker);
+                shopPurchased[i] = false;
             }
             shopMenu1.Image = shopWorkers[0].WorkerSprite;
             workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
@@ -379,6 +479,129 @@ namespace FinalProject.Forms
             workerPrice5.Text = shopWorkers[4].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             shopMenu6.Image = shopWorkers[5].WorkerSprite;
             workerPrice6.Text = shopWorkers[5].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            errorLBL.Text = string.Empty;
+        }
+        void DisplayRevenue(ref double rev)
+        {
+            revenueLBL.Text = rev.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+        }
+
+        void CheckBalance(ref double balance, int index)
+        {
+
+            if (shopWorkers != null)
+            {
+                if (balance >= shopWorkers[index].Cost && shopPurchased[index] == false)
+                {
+                    shopPurchased[index] = true;
+                    Worker worker = new Worker(shopWorkers[index].WorkerType, shopWorkers[index].WorkerRarity);
+                    fieldWorkers.Add(worker);
+                    Debug.WriteLine("Workers: " + fieldWorkers.Count);
+                    errorLBL.Text = string.Empty;
+                    balance -= shopWorkers[index].Cost;
+                    UpdateField(index, worker);
+                    Debug.WriteLine(balance);
+                }
+                else if (balance < shopWorkers[index].Cost)
+                {
+                    errorLBL.Text = "Insufficient Funds";
+                }
+                else if (shopPurchased[index] == true)
+                {
+                    errorLBL.Text = "Worker already Purchased";
+                }
+            }
+            else if (fieldWorkers.Count >= 6)
+            {
+                errorLBL.Text = "Full Capacity";
+            }
+
+        }
+        void TutorialStartup()
+        {
+            Worker shopWorker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
+            shopWorkers.Add(shopWorker);
+            shopMenu1.Image = shopWorkers[0].WorkerSprite;
+            workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            shopMenu2.Image = null;
+            workerPrice2.Text = "SOLD";
+            shopMenu3.Image = null;
+            workerPrice3.Text = "SOLD";
+            shopMenu4.Image = null;
+            workerPrice4.Text = "SOLD";
+            shopMenu5.Image = null;
+            workerPrice5.Text = "SOLD";
+            shopMenu6.Image = null;
+            workerPrice6.Text = "SOLD";
+
+        }
+
+        void UpdateField(int index, Worker getWorker)
+        {
+
+            if (index == 1)
+            {
+                worker1.Image = getWorker.WorkerSprite;
+            }
+            else if (index == 2)
+            {
+                worker2.Image = getWorker.WorkerSprite;
+            }
+            else if (index == 3)
+            {
+                worker3.Image = getWorker.WorkerSprite;
+            }
+            else if (index == 4)
+            {
+                worker4.Image = getWorker.WorkerSprite;
+            }
+            else if (index == 5)
+            {
+                worker5.Image = getWorker.WorkerSprite;
+            }
+            else if (index == 6)
+            {
+                worker6.Image = getWorker.WorkerSprite;
+            }
+            else if (index == 7)
+            {
+                worker7.Image = getWorker.WorkerSprite;
+            }
+            else if (index == 8)
+            {
+                worker8.Image = getWorker.WorkerSprite;
+            }
+        }
+
+        private void status1_Click(object sender, EventArgs e)
+        {
+            status1.Text = field.PlotPrice[0].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status1.Text = field.PlotPrice[0].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+        }
+
+        private void status2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void status3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void status4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void status5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void status7_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

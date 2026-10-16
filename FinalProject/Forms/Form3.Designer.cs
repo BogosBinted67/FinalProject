@@ -71,6 +71,8 @@
             shopTimer = new System.Windows.Forms.Timer(components);
             revGen = new System.Windows.Forms.Timer(components);
             saveTimer = new System.Windows.Forms.Timer(components);
+            revenueLBL = new Label();
+            errorLBL = new Label();
             ((System.ComponentModel.ISupportInitialize)plot1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot3).BeginInit();
@@ -189,6 +191,7 @@
             status1.Size = new Size(82, 25);
             status1.TabIndex = 15;
             status1.Text = "Buy: 100";
+            status1.Click += status1_Click;
             // 
             // status2
             // 
@@ -199,6 +202,7 @@
             status2.Size = new Size(82, 25);
             status2.TabIndex = 16;
             status2.Text = "Buy: 500";
+            status2.Click += status2_Click;
             // 
             // status3
             // 
@@ -209,6 +213,7 @@
             status3.Size = new Size(71, 25);
             status3.TabIndex = 17;
             status3.Text = "Buy: 1k";
+            status3.Click += status3_Click;
             // 
             // status4
             // 
@@ -219,6 +224,7 @@
             status4.Size = new Size(71, 25);
             status4.TabIndex = 18;
             status4.Text = "Buy: 2k";
+            status4.Click += status4_Click;
             // 
             // status5
             // 
@@ -229,6 +235,7 @@
             status5.Size = new Size(71, 25);
             status5.TabIndex = 19;
             status5.Text = "Buy: 4k";
+            status5.Click += status5_Click;
             // 
             // status6
             // 
@@ -249,6 +256,7 @@
             status7.Size = new Size(81, 25);
             status7.TabIndex = 21;
             status7.Text = "Buy: 10k";
+            status7.Click += status7_Click;
             // 
             // label8
             // 
@@ -393,7 +401,7 @@
             shopMenu3.BackColor = SystemColors.GradientActiveCaption;
             shopMenu3.BorderStyle = BorderStyle.Fixed3D;
             shopMenu3.Image = Properties.Resources.common_king;
-            shopMenu3.Location = new Point(492, 25);
+            shopMenu3.Location = new Point(492, 28);
             shopMenu3.Name = "shopMenu3";
             shopMenu3.Size = new Size(118, 166);
             shopMenu3.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -519,12 +527,36 @@
             saveTimer.Interval = 1000;
             saveTimer.Tick += saveTimer_Tick;
             // 
+            // revenueLBL
+            // 
+            revenueLBL.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            revenueLBL.AutoSize = true;
+            revenueLBL.Font = new Font("Segoe UI", 23F);
+            revenueLBL.Location = new Point(12, 404);
+            revenueLBL.Name = "revenueLBL";
+            revenueLBL.Size = new Size(35, 42);
+            revenueLBL.TabIndex = 45;
+            revenueLBL.Text = "$";
+            // 
+            // errorLBL
+            // 
+            errorLBL.AutoSize = true;
+            errorLBL.Font = new Font("Segoe UI", 10F);
+            errorLBL.ForeColor = Color.Red;
+            errorLBL.Location = new Point(680, 109);
+            errorLBL.Name = "errorLBL";
+            errorLBL.Size = new Size(71, 19);
+            errorLBL.TabIndex = 46;
+            errorLBL.Text = "errorLabel";
+            // 
             // Form3
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
             ClientSize = new Size(800, 450);
+            Controls.Add(errorLBL);
+            Controls.Add(revenueLBL);
             Controls.Add(workerPrice6);
             Controls.Add(workerPrice5);
             Controls.Add(workerPrice4);
@@ -637,5 +669,7 @@
         private System.Windows.Forms.Timer shopTimer;
         private System.Windows.Forms.Timer revGen;
         private System.Windows.Forms.Timer saveTimer;
+        private Label revenueLBL;
+        private Label errorLBL;
     }
 }
