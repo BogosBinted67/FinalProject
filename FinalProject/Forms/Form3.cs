@@ -25,7 +25,7 @@ namespace FinalProject.Forms
         int saveTick = 0;
         int revTick = 0;
         int plotCount = 0;
-        double revenue = 1000;
+        double revenue = 5000000;
         int rebirth = 0;
         public double multiplier = 1.0;
         bool completedTutorial = false;
@@ -38,6 +38,7 @@ namespace FinalProject.Forms
         List<Worker> fieldWorkers = new List<Worker>();
         List<Worker> shopWorkers = new List<Worker>();
         new Field field = new Field();
+        int plotLimit = 1;
 
         public Form3()
         {
@@ -55,7 +56,10 @@ namespace FinalProject.Forms
             status5.Text = field.PlotPrice[4].ToString("C", CultureInfo.GetCultureInfo("en-US"));
             status6.Text = field.PlotPrice[5].ToString("C", CultureInfo.GetCultureInfo("en-US"));
             status7.Text = field.PlotPrice[6].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-
+            for (int i = 0; i < shopPurchased.Length; i++)
+            {
+                shopPurchased[i] = false;
+            }
 
         }
 
@@ -365,18 +369,15 @@ namespace FinalProject.Forms
         private void shopMenu1_Click(object sender, EventArgs e)
         {
 
-            CheckBalance(ref revenue, fieldWorkers.Count);
+            CheckBalance(ref revenue);
             if (completedTutorial == false)
             {
 
                 completedTutorial = true;
+                shopWorkers.Clear();
                 shopTimer.Start();
             }
-            else
-            {
-                CheckBalance(ref revenue, fieldWorkers.Count - 1);
-            }
-            if (shopPurchased[0])
+            if (shopPurchased[0] == true)
             {
                 workerPrice1.Text = "SOLD";
             }
@@ -388,8 +389,8 @@ namespace FinalProject.Forms
         {
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue, fieldWorkers.Count);
-                if (shopPurchased[1])
+                CheckBalance(ref revenue);
+                if (shopPurchased[1] == true)
                 {
                     workerPrice2.Text = "SOLD";
                 }
@@ -402,8 +403,8 @@ namespace FinalProject.Forms
         {
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue, fieldWorkers.Count);
-                if (shopPurchased[2])
+                CheckBalance(ref revenue);
+                if (shopPurchased[2] == true)
                 {
                     workerPrice3.Text = "SOLD";
                 }
@@ -416,8 +417,8 @@ namespace FinalProject.Forms
         {
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue, fieldWorkers.Count);
-                if (shopPurchased[3])
+                CheckBalance(ref revenue);
+                if (shopPurchased[3] == true)
                 {
                     workerPrice4.Text = "SOLD";
                 }
@@ -430,8 +431,8 @@ namespace FinalProject.Forms
         {
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue, fieldWorkers.Count);
-                if (shopPurchased[4])
+                CheckBalance(ref revenue);
+                if (shopPurchased[4] == true)
                 {
                     workerPrice5.Text = "SOLD";
                 }
@@ -444,8 +445,8 @@ namespace FinalProject.Forms
         {
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue, fieldWorkers.Count);
-                if (shopPurchased[5])
+                CheckBalance(ref revenue);
+                if (shopPurchased[5] == true)
                 {
                     workerPrice6.Text = "SOLD";
                 }
@@ -486,32 +487,145 @@ namespace FinalProject.Forms
             revenueLBL.Text = rev.ToString("C", CultureInfo.GetCultureInfo("en-US"));
         }
 
-        void CheckBalance(ref double balance, int index)
+        void CheckBalance(ref double balance)
         {
-
             if (shopWorkers != null)
             {
-                if (balance >= shopWorkers[index].Cost && shopPurchased[index] == false)
+
+                if (shopPurchased[0] == false && balance >= shopWorkers[0].Cost)
                 {
-                    shopPurchased[index] = true;
-                    Worker worker = new Worker(shopWorkers[index].WorkerType, shopWorkers[index].WorkerRarity);
+                    shopPurchased[0] = true;
+                    Worker worker = new Worker(shopWorkers[0].WorkerType, shopWorkers[0].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
                     fieldWorkers.Add(worker);
                     Debug.WriteLine("Workers: " + fieldWorkers.Count);
                     errorLBL.Text = string.Empty;
-                    balance -= shopWorkers[index].Cost;
-                    UpdateField(index, worker);
+                    balance -= shopWorkers[0].Cost;
+                    UpdateField(fieldWorkers.Count,  worker);
                     Debug.WriteLine(balance);
+
                 }
-                else if (balance < shopWorkers[index].Cost)
+                else if (shopPurchased[0] == true)
+                {
+                    errorLBL.Text = "Worker already Purchased";
+                    return;
+                }
+                else
                 {
                     errorLBL.Text = "Insufficient Funds";
                 }
-                else if (shopPurchased[index] == true)
+                if (completedTutorial == true)
                 {
-                    errorLBL.Text = "Worker already Purchased";
+                    if (shopPurchased[1] == false && balance >= shopWorkers[1].Cost)
+                    {
+                        shopPurchased[1] = true;
+                        Worker worker = new Worker(shopWorkers[1].WorkerType, shopWorkers[1].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
+                        fieldWorkers.Add(worker);
+                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
+                        errorLBL.Text = string.Empty;
+                        balance -= shopWorkers[1].Cost;
+                        UpdateField(fieldWorkers.Count, worker);
+                        Debug.WriteLine(balance);
+                        return;
+                    }
+                    else if (shopPurchased[1] == true)
+                    {
+                        errorLBL.Text = "Worker already Purchased";
+                        return;
+                    }
+                    else
+                    {
+                        errorLBL.Text = "Insufficient Funds";
+                    }
+
+                    if (shopPurchased[2] == false && balance >= shopWorkers[2].Cost)
+                    {
+                        shopPurchased[2] = true;
+                        Worker worker = new Worker(shopWorkers[2].WorkerType, shopWorkers[2].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
+                        fieldWorkers.Add(worker);
+                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
+                        errorLBL.Text = string.Empty;
+                        balance -= shopWorkers[2].Cost;
+                        UpdateField(fieldWorkers.Count, worker);
+                        Debug.WriteLine(balance);
+                        return;
+                    }
+                    else if (shopPurchased[2] == true)
+                    {
+                        errorLBL.Text = "Worker already Purchased";
+                        return;
+                    }
+                    else
+                    {
+                        errorLBL.Text = "Insufficient Funds";
+                    }
+                    if (shopPurchased[3] == false && balance >= shopWorkers[3].Cost)
+                    {
+                        shopPurchased[3] = true;
+                        Worker worker = new Worker(shopWorkers[3].WorkerType, shopWorkers[3].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
+                        fieldWorkers.Add(worker);
+                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
+                        errorLBL.Text = string.Empty;
+                        balance -= shopWorkers[3].Cost;
+                        UpdateField(fieldWorkers.Count, worker);
+                        Debug.WriteLine(balance);
+                        return;
+                    }
+                    else if (shopPurchased[3] == true)
+                    {
+                        errorLBL.Text = "Worker already Purchased";
+                        return;
+                    }
+                    else
+                    {
+                        errorLBL.Text = "Insufficient Funds";
+                    }
+                    if (shopPurchased[4] == false && balance >= shopWorkers[4].Cost)
+                    {
+                        shopPurchased[4] = true;
+                        Worker worker = new Worker(shopWorkers[4].WorkerType, shopWorkers[4].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
+                        fieldWorkers.Add(worker);
+                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
+                        errorLBL.Text = string.Empty;
+                        balance -= shopWorkers[4].Cost;
+                        UpdateField(fieldWorkers.Count, worker);
+                        Debug.WriteLine(balance);
+                        return;
+                    }
+                    else if (shopPurchased[4] == true)
+                    {
+                        errorLBL.Text = "Worker already Purchased";
+                        return;
+                    }
+                    else
+                    {
+                        errorLBL.Text = "Insufficient Funds";
+                    }
+                    if (shopPurchased[5] == false && balance >= shopWorkers[5].Cost)
+                    {
+                        shopPurchased[5] = true;
+                        Worker worker = new Worker(shopWorkers[5].WorkerType, shopWorkers[5].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
+                        fieldWorkers.Add(worker);
+                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
+                        errorLBL.Text = string.Empty;
+                        balance -= shopWorkers[5].Cost;
+                        UpdateField(fieldWorkers.Count, worker);
+                        Debug.WriteLine(balance);
+                        return;
+                    }
+                    else if (shopPurchased[5] == true)
+                    {
+                        errorLBL.Text = "Worker already Purchased";
+                        return;
+                    }
+                    else
+                    {
+                        errorLBL.Text = "Insufficient Funds";
+                    }
                 }
+
+
             }
-            else if (fieldWorkers.Count >= 8)
+            else if (fieldWorkers.Count >= plotLimit)
             {
                 errorLBL.Text = "Full Capacity";
             }
@@ -521,6 +635,7 @@ namespace FinalProject.Forms
         {
             Worker shopWorker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
             shopWorkers.Add(shopWorker);
+
             shopMenu1.Image = shopWorkers[0].WorkerSprite;
             workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             shopMenu2.Image = null;
@@ -538,36 +653,35 @@ namespace FinalProject.Forms
 
         void UpdateField(int index, Worker getWorker)
         {
-
-            if (index == 1)
+            if (index == 0)
             {
                 worker1.Image = getWorker.WorkerSprite;
             }
-            else if (index == 2)
+            else if (index == 1)
             {
                 worker2.Image = getWorker.WorkerSprite;
             }
-            else if (index == 3)
+            else if (index == 2)
             {
                 worker3.Image = getWorker.WorkerSprite;
             }
-            else if (index == 4)
+            else if (index == 3)
             {
                 worker4.Image = getWorker.WorkerSprite;
             }
-            else if (index == 5)
+            else if (index == 4)
             {
                 worker5.Image = getWorker.WorkerSprite;
             }
-            else if (index == 6)
+            else if (index == 5)
             {
                 worker6.Image = getWorker.WorkerSprite;
             }
-            else if (index == 7)
+            else if (index == 6)
             {
                 worker7.Image = getWorker.WorkerSprite;
             }
-            else if (index == 8)
+            else if (index == 7)
             {
                 worker8.Image = getWorker.WorkerSprite;
             }
@@ -580,6 +694,8 @@ namespace FinalProject.Forms
                 plotPurchase[0] = true;
                 DisplayWorker();
                 revenue -= field.PlotPrice[0];
+                status1.Hide();
+                plotLimit++;
             }
             else
             {
@@ -595,6 +711,8 @@ namespace FinalProject.Forms
                 plotPurchase[1] = true;
                 DisplayWorker();
                 revenue -= field.PlotPrice[1];
+                status2.Hide();
+                plotLimit++;
             }
             else
             {
@@ -610,6 +728,8 @@ namespace FinalProject.Forms
                 plotPurchase[2] = true;
                 DisplayWorker();
                 revenue -= field.PlotPrice[2];
+                status3.Hide();
+                plotLimit++;
             }
             else
             {
@@ -624,6 +744,8 @@ namespace FinalProject.Forms
                 plotPurchase[3] = true;
                 DisplayWorker();
                 revenue -= field.PlotPrice[3];
+                status4.Hide();
+                plotLimit++;
             }
             else
             {
@@ -638,20 +760,8 @@ namespace FinalProject.Forms
                 plotPurchase[4] = true;
                 DisplayWorker();
                 revenue -= field.PlotPrice[4];
-            }
-            else
-            {
-                errorLBL.Text = "Insufficient Funds";
-            }
-        }
-
-        private void status7_Click(object sender, EventArgs e)
-        {
-            if (revenue >= field.PlotPrice[6])
-            {
-                plotPurchase[6] = true;
-                DisplayWorker();
-                revenue -= field.PlotPrice[6];
+                status5.Hide();
+                plotLimit++;
             }
             else
             {
@@ -666,12 +776,31 @@ namespace FinalProject.Forms
                 plotPurchase[5] = true;
                 DisplayWorker();
                 revenue -= field.PlotPrice[5];
+                status6.Hide();
+                plotLimit++;
             }
             else
             {
                 errorLBL.Text = "Insufficient Funds";
             }
         }
+
+        private void status7_Click(object sender, EventArgs e)
+        {
+            if (revenue >= field.PlotPrice[6])
+            {
+                plotPurchase[6] = true;
+                DisplayWorker();
+                revenue -= field.PlotPrice[6];
+                status7.Hide();
+                plotLimit++;
+            }
+            else
+            {
+                errorLBL.Text = "Insufficient Funds";
+            }
+        }
+
     }
 }
 
