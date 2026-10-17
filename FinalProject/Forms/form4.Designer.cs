@@ -1,6 +1,6 @@
 ﻿namespace FinalProject.Forms
 {
-    partial class form4
+    partial class Form4
     {
         /// <summary>
         /// Required designer variable.

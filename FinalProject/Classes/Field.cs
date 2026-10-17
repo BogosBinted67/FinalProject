@@ -2,6 +2,7 @@
 using static System.Drawing.Image;
 using System.Windows.Forms;
 using FinalProject;
+using System.Diagnostics;
 public class Field
 {
 	static double price1 = 20000.0;
@@ -18,9 +19,16 @@ public class Field
         get { return plotPrice; }
     }
 
-    void Swap(int currentWorker, int TargetWorker)
+    public static void Swap( ref List<Worker> plot, int currentWorker, int targetWorker)
     {
-        
+        //(plot[currentWorker], plot[TargetWorker]) = (plot[currentWorker], plot[TargetWorker]);
+        Debug.WriteLine("Plot List: "+ plot.Count);
+        plot.RemoveAt(currentWorker);
+        plot.RemoveAt(targetWorker);
+        Worker curentSwapWorker = new Worker(plot[currentWorker].WorkerType, plot[currentWorker].WorkerRarity);
+        Worker targetSwapWorker = new Worker(plot[targetWorker].WorkerType, plot[targetWorker].WorkerRarity);
+        plot.Insert(targetWorker, curentSwapWorker);
+        plot.Insert(currentWorker,targetSwapWorker);
     }
 
 

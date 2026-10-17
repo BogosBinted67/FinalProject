@@ -17,13 +17,24 @@ namespace FinalProject.Forms
     {
 
         Form1 f1;
-        form4 f4;
-        int click = 0;
+        Form4 f4;
+        int shopClick = 0;
+        int wClick1 = 0;
+        int wClick2 = 0;
+        int wClick3 = 0;
+        int wClick4 = 0;
+        int wClick5 = 0;
+        int wClick6 = 0;
+        int wClick7 = 0;
+        int wClick8 = 0;
+
         int sCountdown = 5;
         int shopReset = 180; // timer will increment every second
         int saveTime = 5;
         int saveTick = 0;
         int revTick = 0;
+        int errorTick = 0;
+        int errorReset = 10;
         int plotCount = 0;
         double revenue = 5000000;
         int rebirth = 0;
@@ -39,27 +50,23 @@ namespace FinalProject.Forms
         List<Worker> shopWorkers = new List<Worker>();
         new Field field = new Field();
         int plotLimit = 1;
-
+        #region SWAP_FUNCTION
+        int currentWorker = 0;
+        int targetWorker = 0;
+        bool swap = false;
+        bool targetWorkerSet = false;
+        #endregion
         public Form3()
         {
-
-
             InitializeComponent();
             errorLBL.Text = string.Empty;
             HideWorker();
             CloseShop();
             TutorialStartup();
-            status1.Text = field.PlotPrice[0].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            status2.Text = field.PlotPrice[1].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            status3.Text = field.PlotPrice[2].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            status4.Text = field.PlotPrice[3].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            status5.Text = field.PlotPrice[4].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            status6.Text = field.PlotPrice[5].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            status7.Text = field.PlotPrice[6].ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            for (int i = 0; i < shopPurchased.Length; i++)
-            {
-                shopPurchased[i] = false;
-            }
+            DisplayPlotPrice();
+            ResetPurchase();
+            HideWorkerOptions();
+            DisplayWorker();
 
         }
 
@@ -94,7 +101,7 @@ namespace FinalProject.Forms
         {
             if (f4 is null)
             {
-                f4 = new form4();
+                f4 = new Form4();
                 f4.FormClosed += f4_FormClosed;
             }
 
@@ -126,17 +133,17 @@ namespace FinalProject.Forms
         private void shopEnter_Click(object sender, EventArgs e)
         {
 
-            click++;
-            Debug.WriteLine("Shop Clicked: " + click);
+            shopClick++;
+            Debug.WriteLine("Shop Clicked: " + shopClick);
 
-            if (click == 1)
+            if (shopClick == 1)
             {
                 OpenShop();
             }
-            else if (click > 1)
+            else if (shopClick > 1)
             {
                 CloseShop();
-                click = 0;
+                shopClick = 0;
             }
         }
 
@@ -173,10 +180,10 @@ namespace FinalProject.Forms
         }
         void DisplayWorker()
         {
-            if (completedTutorial == true)
-            {
-                worker1.Show();
-            }
+
+
+            worker1.Show();
+
             if (plotPurchase[0] == true)
             {
                 worker2.Show();
@@ -226,17 +233,17 @@ namespace FinalProject.Forms
             plot7.Hide();
             plot8.Hide();
         }
-        //to do hide labels but only if they haven't been purchased.
-        void HideStatus()
+        void DisplayPlotPrice()
         {
-            status1.Hide();
-            status2.Hide();
-            status3.Hide();
-            status4.Hide();
-            status5.Hide();
-            status6.Hide();
-            status7.Hide();
+            status1.Text = field.PlotPrice[0].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status2.Text = field.PlotPrice[1].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status3.Text = field.PlotPrice[2].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status4.Text = field.PlotPrice[3].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status5.Text = field.PlotPrice[4].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status6.Text = field.PlotPrice[5].ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            status7.Text = field.PlotPrice[6].ToString("C", CultureInfo.GetCultureInfo("en-US"));
         }
+        //to do hide labels but only if they haven't been purchased.
         void DisplayStatus()
         {
             if (plotPurchase[0] == false)
@@ -269,14 +276,15 @@ namespace FinalProject.Forms
             }
 
         }
-        void HidePrice()
+        void HideStatus()
         {
-            workerPrice1.Hide();
-            workerPrice2.Hide();
-            workerPrice3.Hide();
-            workerPrice4.Hide();
-            workerPrice5.Hide();
-            workerPrice6.Hide();
+            status1.Hide();
+            status2.Hide();
+            status3.Hide();
+            status4.Hide();
+            status5.Hide();
+            status6.Hide();
+            status7.Hide();
         }
         void DisplayPrice()
         {
@@ -287,8 +295,15 @@ namespace FinalProject.Forms
             workerPrice5.Show();
             workerPrice6.Show();
         }
-
-
+        void HidePrice()
+        {
+            workerPrice1.Hide();
+            workerPrice2.Hide();
+            workerPrice3.Hide();
+            workerPrice4.Hide();
+            workerPrice5.Hide();
+            workerPrice6.Hide();
+        }
         void OpenShop()
         {
             DisplayShop();
@@ -296,6 +311,7 @@ namespace FinalProject.Forms
             HideWorker();
             HideStatus();
             DisplayPrice();
+            HideWorkerOptions();
         }
         void CloseShop()
         {
@@ -305,21 +321,40 @@ namespace FinalProject.Forms
             DisplayStatus();
             HidePrice();
         }
-
+        void HideWorkerOptions()
+        {
+            swapLBL1.Hide();
+            sellLBL1.Hide();
+            swapLBL2.Hide();
+            sellLBL2.Hide();
+            swapLBL3.Hide();
+            sellLBL3.Hide();
+            swapLBL4.Hide();
+            sellLBL4.Hide();
+            swapLBL5.Hide();
+            sellLBL5.Hide();
+            swapLBL6.Hide();
+            sellLBL6.Hide();
+            swapLBL7.Hide();
+            sellLBL7.Hide();
+            swapLBL8.Hide();
+            sellLBL8.Hide();
+        }
         private void shopTimer_Tick(object sender, EventArgs e)
         {
             TimeSpan t = TimeSpan.FromSeconds(sCountdown);
-            if (completedTutorial == true)
+
+
+            sCountdown--;
+            timerLBL.Text = $"Timer: {t.ToString(@"mm\:ss")}";
+            if (sCountdown <= 0)
             {
-                sCountdown--;
-                timerLBL.Text = $"Timer: {t.ToString(@"mm\:ss")}";
-                if (sCountdown <= 0)
-                {
-                    Debug.WriteLine("Shop reset!");
-                    ShopReset();
-                    sCountdown = shopReset;//shopReset;
-                }
+                Debug.WriteLine("Shop reset!");
+                ShopReset();
+                completedTutorial = true;
+                sCountdown = shopReset;//shopReset;
             }
+
 
         }
 
@@ -339,7 +374,7 @@ namespace FinalProject.Forms
                 revenue += (workerRev * multiplier);
 
                 DisplayRevenue(ref revenue);
-                revenueLBL.Refresh();
+                //revenueLBL.Refresh();
                 revTick = 0;
             }
 
@@ -368,18 +403,17 @@ namespace FinalProject.Forms
 
         private void shopMenu1_Click(object sender, EventArgs e)
         {
-
-            CheckBalance(ref revenue);
+            int totalWorkers = fieldWorkers.Count;
+            CheckBalance(ref revenue, ref totalWorkers, 0);
             if (completedTutorial == false)
             {
-
-                completedTutorial = true;
                 shopWorkers.Clear();
                 shopTimer.Start();
             }
             if (shopPurchased[0] == true)
             {
                 workerPrice1.Text = "SOLD";
+                workerPrice1.ForeColor = Color.Red;
             }
 
 
@@ -387,12 +421,14 @@ namespace FinalProject.Forms
 
         private void shopMenu2_Click(object sender, EventArgs e)
         {
+            int totalWorkers = fieldWorkers.Count;
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue);
+                CheckBalance(ref revenue, ref totalWorkers, 1);
                 if (shopPurchased[1] == true)
                 {
                     workerPrice2.Text = "SOLD";
+                    workerPrice2.ForeColor = Color.Red;
                 }
 
             }
@@ -401,12 +437,14 @@ namespace FinalProject.Forms
 
         private void shopMenu3_Click(object sender, EventArgs e)
         {
+            int totalWorkers = fieldWorkers.Count;
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue);
+                CheckBalance(ref revenue, ref totalWorkers, 2);
                 if (shopPurchased[2] == true)
                 {
                     workerPrice3.Text = "SOLD";
+                    workerPrice4.ForeColor = Color.Red;
                 }
 
             }
@@ -415,12 +453,14 @@ namespace FinalProject.Forms
 
         private void shopMenu4_Click(object sender, EventArgs e)
         {
+            int totalWorkers = fieldWorkers.Count;
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue);
+                CheckBalance(ref revenue, ref totalWorkers, 3);
                 if (shopPurchased[3] == true)
                 {
                     workerPrice4.Text = "SOLD";
+                    workerPrice4.ForeColor = Color.Red;
                 }
 
             }
@@ -429,12 +469,14 @@ namespace FinalProject.Forms
 
         private void shopMenu5_Click(object sender, EventArgs e)
         {
+            int totalWorkers = fieldWorkers.Count;
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue);
+                CheckBalance(ref revenue, ref totalWorkers, 4);
                 if (shopPurchased[4] == true)
                 {
                     workerPrice5.Text = "SOLD";
+                    workerPrice5.ForeColor = Color.Red;
                 }
 
             }
@@ -443,12 +485,14 @@ namespace FinalProject.Forms
 
         private void shopMenu6_Click(object sender, EventArgs e)
         {
+            int totalWorkers = fieldWorkers.Count;
             if (completedTutorial == true)
             {
-                CheckBalance(ref revenue);
+                CheckBalance(ref revenue, ref totalWorkers, 5);
                 if (shopPurchased[5] == true)
                 {
                     workerPrice6.Text = "SOLD";
+                    workerPrice6.ForeColor = Color.Red;
                 }
 
             }
@@ -466,169 +510,75 @@ namespace FinalProject.Forms
                 Worker shopWorker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
                 Shop.RandomizeWorker(shopWorker);
                 shopWorkers.Add(shopWorker);
-                shopPurchased[i] = false;
+
             }
+            ResetPurchase();
             shopMenu1.Image = shopWorkers[0].WorkerSprite;
             workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            workerPrice1.ForeColor = Color.Black;
             shopMenu2.Image = shopWorkers[1].WorkerSprite;
             workerPrice2.Text = shopWorkers[1].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            workerPrice2.ForeColor = Color.Black;
             shopMenu3.Image = shopWorkers[2].WorkerSprite;
             workerPrice3.Text = shopWorkers[2].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            workerPrice3.ForeColor = Color.Black;
             shopMenu4.Image = shopWorkers[3].WorkerSprite;
             workerPrice4.Text = shopWorkers[3].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            workerPrice4.ForeColor = Color.Black;
             shopMenu5.Image = shopWorkers[4].WorkerSprite;
             workerPrice5.Text = shopWorkers[4].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            workerPrice5.ForeColor = Color.Black;
             shopMenu6.Image = shopWorkers[5].WorkerSprite;
             workerPrice6.Text = shopWorkers[5].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
-            errorLBL.Text = string.Empty;
+            workerPrice6.ForeColor = Color.Black;
         }
         void DisplayRevenue(ref double rev)
         {
             revenueLBL.Text = rev.ToString("C", CultureInfo.GetCultureInfo("en-US"));
         }
 
-        void CheckBalance(ref double balance)
+        void CheckBalance(ref double balance, ref int workerIndex, int shopIndex)
         {
             if (shopWorkers != null)
             {
-
-                if (shopPurchased[0] == false && balance >= shopWorkers[0].Cost)
+                //worker index will update everytime a worker gets purchased and gets added to the worker list.
+                // the workers in the shop will always be a fix size
+                if (shopPurchased[shopIndex] == false) // worker purchased is 6 but it keeps going over
                 {
-                    shopPurchased[0] = true;
-                    Worker worker = new Worker(shopWorkers[0].WorkerType, shopWorkers[0].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
-                    fieldWorkers.Add(worker);
-                    Debug.WriteLine("Workers: " + fieldWorkers.Count);
-                    errorLBL.Text = string.Empty;
-                    balance -= shopWorkers[0].Cost;
-                    UpdateField(fieldWorkers.Count,  worker);
-                    Debug.WriteLine(balance);
+                    if (balance >= shopWorkers[shopIndex].Cost)
+                    {
+                        if (workerIndex + 1 <= plotLimit) // worker index starts at 0
+                        {
+                            shopPurchased[shopIndex] = true;
+                            Debug.WriteLine("ShopIndex: " + shopPurchased[shopIndex]);
+                            Worker worker = new Worker(shopWorkers[shopIndex].WorkerType, shopWorkers[shopIndex].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
+                            fieldWorkers.Add(worker);
+                            int work = workerIndex + 1;
+                            Debug.WriteLine("Workers: " + work);
+                            balance -= shopWorkers[shopIndex].Cost;
+                            SetFieldWorker(workerIndex, worker);
+                            Debug.WriteLine(balance);
+                        }
+                        else
+                        {
+                            DisplayError("Full Capacity");
+                        }
 
-                }
-                else if (shopPurchased[0] == true)
-                {
-                    errorLBL.Text = "Worker already Purchased";
-                    return;
+                    }
+                    else
+                    {
+                        DisplayError("Insufficient Funds");
+                    }
+
                 }
                 else
                 {
-                    errorLBL.Text = "Insufficient Funds";
-                }
-                if (completedTutorial == true)
-                {
-                    if (shopPurchased[1] == false && balance >= shopWorkers[1].Cost)
-                    {
-                        shopPurchased[1] = true;
-                        Worker worker = new Worker(shopWorkers[1].WorkerType, shopWorkers[1].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
-                        fieldWorkers.Add(worker);
-                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
-                        errorLBL.Text = string.Empty;
-                        balance -= shopWorkers[1].Cost;
-                        UpdateField(fieldWorkers.Count, worker);
-                        Debug.WriteLine(balance);
-                        return;
-                    }
-                    else if (shopPurchased[1] == true)
-                    {
-                        errorLBL.Text = "Worker already Purchased";
-                        return;
-                    }
-                    else
-                    {
-                        errorLBL.Text = "Insufficient Funds";
-                    }
-
-                    if (shopPurchased[2] == false && balance >= shopWorkers[2].Cost)
-                    {
-                        shopPurchased[2] = true;
-                        Worker worker = new Worker(shopWorkers[2].WorkerType, shopWorkers[2].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
-                        fieldWorkers.Add(worker);
-                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
-                        errorLBL.Text = string.Empty;
-                        balance -= shopWorkers[2].Cost;
-                        UpdateField(fieldWorkers.Count, worker);
-                        Debug.WriteLine(balance);
-                        return;
-                    }
-                    else if (shopPurchased[2] == true)
-                    {
-                        errorLBL.Text = "Worker already Purchased";
-                        return;
-                    }
-                    else
-                    {
-                        errorLBL.Text = "Insufficient Funds";
-                    }
-                    if (shopPurchased[3] == false && balance >= shopWorkers[3].Cost)
-                    {
-                        shopPurchased[3] = true;
-                        Worker worker = new Worker(shopWorkers[3].WorkerType, shopWorkers[3].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
-                        fieldWorkers.Add(worker);
-                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
-                        errorLBL.Text = string.Empty;
-                        balance -= shopWorkers[3].Cost;
-                        UpdateField(fieldWorkers.Count, worker);
-                        Debug.WriteLine(balance);
-                        return;
-                    }
-                    else if (shopPurchased[3] == true)
-                    {
-                        errorLBL.Text = "Worker already Purchased";
-                        return;
-                    }
-                    else
-                    {
-                        errorLBL.Text = "Insufficient Funds";
-                    }
-                    if (shopPurchased[4] == false && balance >= shopWorkers[4].Cost)
-                    {
-                        shopPurchased[4] = true;
-                        Worker worker = new Worker(shopWorkers[4].WorkerType, shopWorkers[4].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
-                        fieldWorkers.Add(worker);
-                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
-                        errorLBL.Text = string.Empty;
-                        balance -= shopWorkers[4].Cost;
-                        UpdateField(fieldWorkers.Count, worker);
-                        Debug.WriteLine(balance);
-                        return;
-                    }
-                    else if (shopPurchased[4] == true)
-                    {
-                        errorLBL.Text = "Worker already Purchased";
-                        return;
-                    }
-                    else
-                    {
-                        errorLBL.Text = "Insufficient Funds";
-                    }
-                    if (shopPurchased[5] == false && balance >= shopWorkers[5].Cost)
-                    {
-                        shopPurchased[5] = true;
-                        Worker worker = new Worker(shopWorkers[5].WorkerType, shopWorkers[5].WorkerRarity); // when purchased the error is being thrown from index because it is fieldWorker.count. Previously it was just the worker
-                        fieldWorkers.Add(worker);
-                        Debug.WriteLine("Workers: " + fieldWorkers.Count);
-                        errorLBL.Text = string.Empty;
-                        balance -= shopWorkers[5].Cost;
-                        UpdateField(fieldWorkers.Count, worker);
-                        Debug.WriteLine(balance);
-                        return;
-                    }
-                    else if (shopPurchased[5] == true)
-                    {
-                        errorLBL.Text = "Worker already Purchased";
-                        return;
-                    }
-                    else
-                    {
-                        errorLBL.Text = "Insufficient Funds";
-                    }
+                    DisplayError("Worker already\nPurchased");
                 }
 
 
             }
-            else if (fieldWorkers.Count >= plotLimit)
-            {
-                errorLBL.Text = "Full Capacity";
-            }
+
 
         }
         void TutorialStartup()
@@ -640,18 +590,22 @@ namespace FinalProject.Forms
             workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             shopMenu2.Image = null;
             workerPrice2.Text = "SOLD";
+            workerPrice2.ForeColor = Color.Red;
             shopMenu3.Image = null;
             workerPrice3.Text = "SOLD";
+            workerPrice3.ForeColor = Color.Red;
             shopMenu4.Image = null;
             workerPrice4.Text = "SOLD";
+            workerPrice4.ForeColor = Color.Red;
             shopMenu5.Image = null;
             workerPrice5.Text = "SOLD";
+            workerPrice5.ForeColor = Color.Red;
             shopMenu6.Image = null;
             workerPrice6.Text = "SOLD";
+            workerPrice6.ForeColor = Color.Red;
 
         }
-
-        void UpdateField(int index, Worker getWorker)
+        void SetFieldWorker(int index, Worker getWorker)
         {
             if (index == 0)
             {
@@ -699,11 +653,10 @@ namespace FinalProject.Forms
             }
             else
             {
-                errorLBL.Text = "Insufficient Funds";
+                DisplayError("Insufficient Funds");
             }
 
         }
-
         private void status2_Click(object sender, EventArgs e)
         {
             if (revenue >= field.PlotPrice[1])
@@ -716,11 +669,10 @@ namespace FinalProject.Forms
             }
             else
             {
-                errorLBL.Text = "Insufficient Funds";
+                DisplayError("Insufficient Funds");
             }
 
         }
-
         private void status3_Click(object sender, EventArgs e)
         {
             if (revenue >= field.PlotPrice[2])
@@ -733,10 +685,9 @@ namespace FinalProject.Forms
             }
             else
             {
-                errorLBL.Text = "Insufficient Funds";
+                DisplayError("Insufficient Funds");
             }
         }
-
         private void status4_Click(object sender, EventArgs e)
         {
             if (revenue >= field.PlotPrice[3])
@@ -749,10 +700,9 @@ namespace FinalProject.Forms
             }
             else
             {
-                errorLBL.Text = "Insufficient Funds";
+                DisplayError("Insufficient Funds");
             }
         }
-
         private void status5_Click(object sender, EventArgs e)
         {
             if (revenue >= field.PlotPrice[4])
@@ -765,10 +715,9 @@ namespace FinalProject.Forms
             }
             else
             {
-                errorLBL.Text = "Insufficient Funds";
+                DisplayError("Insufficient Funds");
             }
         }
-
         private void status6_Click(object sender, EventArgs e)
         {
             if (revenue >= field.PlotPrice[5])
@@ -781,10 +730,9 @@ namespace FinalProject.Forms
             }
             else
             {
-                errorLBL.Text = "Insufficient Funds";
+                DisplayError("Insufficient Funds");
             }
         }
-
         private void status7_Click(object sender, EventArgs e)
         {
             if (revenue >= field.PlotPrice[6])
@@ -797,10 +745,371 @@ namespace FinalProject.Forms
             }
             else
             {
-                errorLBL.Text = "Insufficient Funds";
+
+                DisplayError("Insufficient Funds");
             }
         }
 
+        void ResetPurchase()
+        {
+            for (int i = 0; i < shopPurchased.Length; i++)
+            {
+                shopPurchased[i] = false;
+            }
+        }
+
+        private void errorDecay_Tick(object sender, EventArgs e)
+        {
+            errorTick++;
+            if (errorTick >= errorReset)
+            {
+                errorLBL.Text = string.Empty;
+                errorTick = 0;
+                errorDecay.Stop();
+            }
+        }
+        void DisplayError(string message)
+        {
+            errorLBL.Text = message;
+            errorLBL.ForeColor = Color.Red;
+            errorDecay.Start();
+        }
+
+        private void worker1_Click(object sender, EventArgs e)
+        {
+            if (swap == false)
+            {
+                Debug.WriteLine("Options 1 open");
+                wClick1++;
+                if (wClick1 == 1)
+                {
+                    swapLBL1.Show();
+                    sellLBL1.Show();
+                }
+                else if (wClick1 > 1)
+                {
+                    swapLBL1.Hide();
+                    sellLBL1.Hide();
+                    wClick1 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 0;
+                targetWorkerSet = true;
+               
+
+            }
+
+
+        }
+
+        private void worker2_Click(object sender, EventArgs e)
+        {
+            if (swap == false)
+            {
+                wClick2++;
+                if (wClick2 == 1)
+                {
+                    swapLBL2.Show();
+                    sellLBL2.Show();
+                }
+                else if (wClick2 > 1)
+                {
+                    swapLBL2.Hide();
+                    sellLBL2.Hide();
+                    wClick2 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 1;
+                Debug.WriteLine("Target Set!");
+                Field.Swap(ref fieldWorkers, 0, 1);
+                Debug.WriteLine("Swapped!");
+                Debug.WriteLine($"{fieldWorkers[0].WorkerType} {fieldWorkers[0].WorkerRarity},{fieldWorkers[1].WorkerType}  {fieldWorkers[1].WorkerRarity}");
+                HideWorkerOptions();
+                swap = false;
+            }
+
+        }
+
+        private void worker3_Click(object sender, EventArgs e)
+        {
+            if (swap == false)
+            {
+                wClick3++;
+                if (wClick3 == 1)
+                {
+                    swapLBL3.Show();
+                    sellLBL3.Show();
+                }
+                else if (wClick3 > 1)
+                {
+                    swapLBL3.Hide();
+                    sellLBL3.Hide();
+                    wClick3 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 2;
+                targetWorkerSet = true;
+            }
+
+        }
+
+        private void worker4_Click(object sender, EventArgs e)
+        {
+            if (swap == false)
+            {
+                wClick4++;
+                if (wClick4 == 1)
+                {
+                    swapLBL4.Show();
+                    sellLBL4.Show();
+                }
+                else if (wClick4 > 1)
+                {
+                    swapLBL4.Hide();
+                    sellLBL4.Hide();
+                    wClick4 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 3;
+                targetWorkerSet = true;
+            }
+
+        }
+
+        private void worker5_Click(object sender, EventArgs e)
+        {
+            if (swap == false)
+            {
+                wClick5++;
+                if (wClick5 == 1)
+                {
+                    swapLBL5.Show();
+                    sellLBL5.Show();
+                }
+                else if (wClick5 > 1)
+                {
+                    swapLBL5.Hide();
+                    sellLBL5.Hide();
+                    wClick5 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 4;
+                targetWorkerSet = true;
+            }
+
+        }
+
+        private void worker6_Click(object sender, EventArgs e)
+        {
+            if (swap == false)
+            {   
+                wClick6++;
+                if (wClick6 == 1)
+                {
+                    swapLBL6.Show();
+                    sellLBL6.Show();
+                    targetWorker = 5;
+                }
+                else if (wClick6 > 1)
+                {
+                    swapLBL6.Hide();
+                    sellLBL6.Hide();
+                    wClick6 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 5;
+                targetWorkerSet = true;
+            }
+
+        }
+
+        private void worker7_Click(object sender, EventArgs e)
+        {
+            wClick7++;
+            if (swap == false)
+            {
+                if (wClick7 == 1)
+                {
+                    swapLBL7.Show();
+                    sellLBL7.Show();
+                    targetWorker = 6;
+                }
+                else if (wClick7 > 1)
+                {
+                    swapLBL7.Hide();
+                    sellLBL7.Hide();
+                    wClick7 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 6;
+                targetWorkerSet = true;
+            }
+
+        }
+
+        private void worker8_Click(object sender, EventArgs e)
+        {
+            wClick8++;
+            if (swap == false)
+            {
+                if (wClick8 == 1)
+                {
+                    swapLBL8.Show();
+                    sellLBL8.Show();
+                    targetWorker = 7;
+                }
+                else if (wClick8 > 1)
+                {
+                    swapLBL8.Hide();
+                    sellLBL8.Hide();
+                    wClick8 = 0;
+                }
+            }
+            else
+            {
+                targetWorker = 7;
+                targetWorkerSet = true;
+            }
+
+        }
+
+        private void swapLBL1_Click(object sender, EventArgs e)
+        {
+            currentWorker = 0;
+            swap = true;
+            Debug.WriteLine("Swap Worker count: " + fieldWorkers.Count);
+
+        }
+
+        private void swapLBL2_Click(object sender, EventArgs e)
+        {
+            currentWorker = 1;
+            swap = true;
+            if (targetWorkerSet == true)
+            {
+                Field.Swap(ref fieldWorkers, currentWorker, targetWorker);
+            }
+        }
+
+        private void swapLBL3_Click(object sender, EventArgs e)
+        {
+            currentWorker = 2;
+            swap = true;
+            if (targetWorkerSet == true)
+            {
+                Field.Swap(ref fieldWorkers, currentWorker, targetWorker);
+            }
+        }
+
+        private void swapLBL4_Click(object sender, EventArgs e)
+        {
+            currentWorker = 3;
+            swap = true;
+            if (targetWorkerSet == true)
+            {
+                Field.Swap(ref fieldWorkers, currentWorker, targetWorker);
+            }
+        }
+
+        private void swapLBL5_Click(object sender, EventArgs e)
+        {
+            currentWorker = 4;
+            swap = true;
+            if (targetWorkerSet == true)
+            {
+                Field.Swap(ref fieldWorkers, currentWorker, targetWorker);
+            }
+        }
+
+        private void swapLBL6_Click(object sender, EventArgs e)
+        {
+            currentWorker = 5;
+            swap = true;
+            if (targetWorkerSet == true)
+            {
+                Field.Swap(ref fieldWorkers, currentWorker, targetWorker);
+            }
+        }
+
+        private void swapLBL7_Click(object sender, EventArgs e)
+        {
+            currentWorker = 6;
+            swap = true;
+            if (targetWorkerSet == true)
+            {
+                Field.Swap(ref fieldWorkers, currentWorker, targetWorker);
+            }
+        }
+
+        private void swapLBL8_Click(object sender, EventArgs e)
+        {
+            currentWorker = 7;
+            swap = true;
+            if (targetWorkerSet == true)
+            {
+                Field.Swap(ref fieldWorkers, currentWorker, targetWorker);
+            }
+        }
+
+        private void sellLBL1_Click(object sender, EventArgs e)
+        {
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(0);
+                revenue += fieldWorkers[0].SellValue;
+                worker1.Image = null;
+            }
+            
+        }
+
+        private void sellLBL2_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void sellLBL3_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void sellLBL4_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void sellLBL5_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void sellLBL6_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void sellLBL7_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void sellLBL8_Click(object sender, EventArgs e)
+        {
+            
+        }
     }
 }
 

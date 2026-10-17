@@ -73,6 +73,23 @@
             saveTimer = new System.Windows.Forms.Timer(components);
             revenueLBL = new Label();
             errorLBL = new Label();
+            errorDecay = new System.Windows.Forms.Timer(components);
+            swapLBL1 = new Label();
+            sellLBL1 = new Label();
+            sellLBL2 = new Label();
+            swapLBL2 = new Label();
+            sellLBL3 = new Label();
+            swapLBL3 = new Label();
+            sellLBL4 = new Label();
+            swapLBL4 = new Label();
+            sellLBL5 = new Label();
+            swapLBL5 = new Label();
+            sellLBL6 = new Label();
+            swapLBL6 = new Label();
+            sellLBL7 = new Label();
+            swapLBL7 = new Label();
+            sellLBL8 = new Label();
+            swapLBL8 = new Label();
             ((System.ComponentModel.ISupportInitialize)plot1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot3).BeginInit();
@@ -274,90 +291,90 @@
             // worker3
             // 
             worker3.BackColor = Color.Transparent;
-            worker3.Image = Properties.Resources.common_default;
             worker3.Location = new Point(414, 94);
             worker3.Name = "worker3";
             worker3.Size = new Size(85, 118);
             worker3.SizeMode = PictureBoxSizeMode.StretchImage;
             worker3.TabIndex = 23;
             worker3.TabStop = false;
+            worker3.Click += worker3_Click;
             // 
             // worker4
             // 
             worker4.BackColor = Color.Transparent;
-            worker4.Image = Properties.Resources.common_default;
             worker4.Location = new Point(539, 94);
             worker4.Name = "worker4";
             worker4.Size = new Size(85, 118);
             worker4.SizeMode = PictureBoxSizeMode.StretchImage;
             worker4.TabIndex = 24;
             worker4.TabStop = false;
+            worker4.Click += worker4_Click;
             // 
             // worker2
             // 
             worker2.BackColor = Color.Transparent;
-            worker2.Image = Properties.Resources.common_default;
             worker2.Location = new Point(286, 94);
             worker2.Name = "worker2";
             worker2.Size = new Size(85, 118);
             worker2.SizeMode = PictureBoxSizeMode.StretchImage;
             worker2.TabIndex = 25;
             worker2.TabStop = false;
+            worker2.Click += worker2_Click;
             // 
             // worker1
             // 
             worker1.BackColor = Color.Transparent;
-            worker1.Image = Properties.Resources.common_default;
             worker1.Location = new Point(163, 94);
             worker1.Name = "worker1";
             worker1.Size = new Size(85, 118);
             worker1.SizeMode = PictureBoxSizeMode.StretchImage;
             worker1.TabIndex = 26;
             worker1.TabStop = false;
+            worker1.Click += worker1_Click;
             // 
             // worker5
             // 
             worker5.BackColor = Color.Transparent;
-            worker5.Image = Properties.Resources.common_default;
             worker5.Location = new Point(163, 226);
             worker5.Name = "worker5";
             worker5.Size = new Size(85, 118);
             worker5.SizeMode = PictureBoxSizeMode.StretchImage;
             worker5.TabIndex = 27;
             worker5.TabStop = false;
+            worker5.Click += worker5_Click;
             // 
             // worker6
             // 
             worker6.BackColor = Color.Transparent;
-            worker6.Image = Properties.Resources.common_default;
             worker6.Location = new Point(286, 226);
             worker6.Name = "worker6";
             worker6.Size = new Size(85, 118);
             worker6.SizeMode = PictureBoxSizeMode.StretchImage;
             worker6.TabIndex = 28;
             worker6.TabStop = false;
+            worker6.Click += worker6_Click;
             // 
             // worker7
             // 
             worker7.BackColor = Color.Transparent;
-            worker7.Image = Properties.Resources.common_default;
             worker7.Location = new Point(414, 226);
             worker7.Name = "worker7";
             worker7.Size = new Size(85, 118);
             worker7.SizeMode = PictureBoxSizeMode.StretchImage;
             worker7.TabIndex = 29;
             worker7.TabStop = false;
+            worker7.Click += worker7_Click;
             // 
             // worker8
             // 
             worker8.BackColor = Color.Transparent;
-            worker8.Image = Properties.Resources.common_default;
             worker8.Location = new Point(539, 226);
             worker8.Name = "worker8";
             worker8.Size = new Size(85, 118);
             worker8.SizeMode = PictureBoxSizeMode.StretchImage;
             worker8.TabIndex = 30;
             worker8.TabStop = false;
+            worker8.Click += worker8_Click;
             // 
             // shopEnter
             // 
@@ -550,12 +567,240 @@
             errorLBL.TabIndex = 46;
             errorLBL.Text = "errorLabel";
             // 
+            // errorDecay
+            // 
+            errorDecay.Tick += errorDecay_Tick;
+            // 
+            // swapLBL1
+            // 
+            swapLBL1.AutoSize = true;
+            swapLBL1.BackColor = SystemColors.Control;
+            swapLBL1.Font = new Font("Segoe UI", 12F);
+            swapLBL1.ForeColor = Color.Black;
+            swapLBL1.Location = new Point(233, 94);
+            swapLBL1.Name = "swapLBL1";
+            swapLBL1.Size = new Size(48, 21);
+            swapLBL1.TabIndex = 47;
+            swapLBL1.Text = "Swap";
+            swapLBL1.Click += swapLBL1_Click;
+            // 
+            // sellLBL1
+            // 
+            sellLBL1.AutoSize = true;
+            sellLBL1.BackColor = SystemColors.Control;
+            sellLBL1.Font = new Font("Segoe UI", 12F);
+            sellLBL1.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL1.Location = new Point(233, 126);
+            sellLBL1.Name = "sellLBL1";
+            sellLBL1.Size = new Size(35, 21);
+            sellLBL1.TabIndex = 48;
+            sellLBL1.Text = "Sell";
+            sellLBL1.Click += sellLBL1_Click;
+            // 
+            // sellLBL2
+            // 
+            sellLBL2.AutoSize = true;
+            sellLBL2.BackColor = SystemColors.Control;
+            sellLBL2.Font = new Font("Segoe UI", 12F);
+            sellLBL2.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL2.Location = new Point(360, 126);
+            sellLBL2.Name = "sellLBL2";
+            sellLBL2.Size = new Size(35, 21);
+            sellLBL2.TabIndex = 50;
+            sellLBL2.Text = "Sell";
+            sellLBL2.Click += sellLBL2_Click;
+            // 
+            // swapLBL2
+            // 
+            swapLBL2.AutoSize = true;
+            swapLBL2.BackColor = SystemColors.Control;
+            swapLBL2.Font = new Font("Segoe UI", 12F);
+            swapLBL2.ForeColor = Color.Black;
+            swapLBL2.Location = new Point(360, 94);
+            swapLBL2.Name = "swapLBL2";
+            swapLBL2.Size = new Size(48, 21);
+            swapLBL2.TabIndex = 49;
+            swapLBL2.Text = "Swap";
+            swapLBL2.Click += swapLBL2_Click;
+            // 
+            // sellLBL3
+            // 
+            sellLBL3.AutoSize = true;
+            sellLBL3.BackColor = SystemColors.Control;
+            sellLBL3.Font = new Font("Segoe UI", 12F);
+            sellLBL3.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL3.Location = new Point(485, 126);
+            sellLBL3.Name = "sellLBL3";
+            sellLBL3.Size = new Size(35, 21);
+            sellLBL3.TabIndex = 52;
+            sellLBL3.Text = "Sell";
+            sellLBL3.Click += sellLBL3_Click;
+            // 
+            // swapLBL3
+            // 
+            swapLBL3.AutoSize = true;
+            swapLBL3.BackColor = SystemColors.Control;
+            swapLBL3.Font = new Font("Segoe UI", 12F);
+            swapLBL3.ForeColor = Color.Black;
+            swapLBL3.Location = new Point(492, 94);
+            swapLBL3.Name = "swapLBL3";
+            swapLBL3.Size = new Size(48, 21);
+            swapLBL3.TabIndex = 51;
+            swapLBL3.Text = "Swap";
+            swapLBL3.Click += swapLBL3_Click;
+            // 
+            // sellLBL4
+            // 
+            sellLBL4.AutoSize = true;
+            sellLBL4.BackColor = SystemColors.Control;
+            sellLBL4.Font = new Font("Segoe UI", 12F);
+            sellLBL4.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL4.Location = new Point(616, 126);
+            sellLBL4.Name = "sellLBL4";
+            sellLBL4.Size = new Size(35, 21);
+            sellLBL4.TabIndex = 54;
+            sellLBL4.Text = "Sell";
+            sellLBL4.Click += sellLBL4_Click;
+            // 
+            // swapLBL4
+            // 
+            swapLBL4.AutoSize = true;
+            swapLBL4.BackColor = SystemColors.Control;
+            swapLBL4.Font = new Font("Segoe UI", 12F);
+            swapLBL4.ForeColor = Color.Black;
+            swapLBL4.Location = new Point(616, 94);
+            swapLBL4.Name = "swapLBL4";
+            swapLBL4.Size = new Size(48, 21);
+            swapLBL4.TabIndex = 53;
+            swapLBL4.Text = "Swap";
+            swapLBL4.Click += swapLBL4_Click;
+            // 
+            // sellLBL5
+            // 
+            sellLBL5.AutoSize = true;
+            sellLBL5.BackColor = SystemColors.Control;
+            sellLBL5.Font = new Font("Segoe UI", 12F);
+            sellLBL5.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL5.Location = new Point(232, 258);
+            sellLBL5.Name = "sellLBL5";
+            sellLBL5.Size = new Size(35, 21);
+            sellLBL5.TabIndex = 56;
+            sellLBL5.Text = "Sell";
+            sellLBL5.Click += sellLBL5_Click;
+            // 
+            // swapLBL5
+            // 
+            swapLBL5.AutoSize = true;
+            swapLBL5.BackColor = SystemColors.Control;
+            swapLBL5.Font = new Font("Segoe UI", 12F);
+            swapLBL5.ForeColor = Color.Black;
+            swapLBL5.Location = new Point(232, 226);
+            swapLBL5.Name = "swapLBL5";
+            swapLBL5.Size = new Size(48, 21);
+            swapLBL5.TabIndex = 55;
+            swapLBL5.Text = "Swap";
+            swapLBL5.Click += swapLBL5_Click;
+            // 
+            // sellLBL6
+            // 
+            sellLBL6.AutoSize = true;
+            sellLBL6.BackColor = SystemColors.Control;
+            sellLBL6.Font = new Font("Segoe UI", 12F);
+            sellLBL6.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL6.Location = new Point(360, 258);
+            sellLBL6.Name = "sellLBL6";
+            sellLBL6.Size = new Size(35, 21);
+            sellLBL6.TabIndex = 58;
+            sellLBL6.Text = "Sell";
+            sellLBL6.Click += sellLBL6_Click;
+            // 
+            // swapLBL6
+            // 
+            swapLBL6.AutoSize = true;
+            swapLBL6.BackColor = SystemColors.Control;
+            swapLBL6.Font = new Font("Segoe UI", 12F);
+            swapLBL6.ForeColor = Color.Black;
+            swapLBL6.Location = new Point(360, 226);
+            swapLBL6.Name = "swapLBL6";
+            swapLBL6.Size = new Size(48, 21);
+            swapLBL6.TabIndex = 57;
+            swapLBL6.Text = "Swap";
+            swapLBL6.Click += swapLBL6_Click;
+            // 
+            // sellLBL7
+            // 
+            sellLBL7.AutoSize = true;
+            sellLBL7.BackColor = SystemColors.Control;
+            sellLBL7.Font = new Font("Segoe UI", 12F);
+            sellLBL7.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL7.Location = new Point(485, 258);
+            sellLBL7.Name = "sellLBL7";
+            sellLBL7.Size = new Size(35, 21);
+            sellLBL7.TabIndex = 60;
+            sellLBL7.Text = "Sell";
+            sellLBL7.Click += sellLBL7_Click;
+            // 
+            // swapLBL7
+            // 
+            swapLBL7.AutoSize = true;
+            swapLBL7.BackColor = SystemColors.Control;
+            swapLBL7.Font = new Font("Segoe UI", 12F);
+            swapLBL7.ForeColor = Color.Black;
+            swapLBL7.Location = new Point(485, 226);
+            swapLBL7.Name = "swapLBL7";
+            swapLBL7.Size = new Size(48, 21);
+            swapLBL7.TabIndex = 59;
+            swapLBL7.Text = "Swap";
+            swapLBL7.Click += swapLBL7_Click;
+            // 
+            // sellLBL8
+            // 
+            sellLBL8.AutoSize = true;
+            sellLBL8.BackColor = SystemColors.Control;
+            sellLBL8.Font = new Font("Segoe UI", 12F);
+            sellLBL8.ForeColor = Color.FromArgb(192, 64, 0);
+            sellLBL8.Location = new Point(616, 258);
+            sellLBL8.Name = "sellLBL8";
+            sellLBL8.Size = new Size(35, 21);
+            sellLBL8.TabIndex = 62;
+            sellLBL8.Text = "Sell";
+            sellLBL8.Click += sellLBL8_Click;
+            // 
+            // swapLBL8
+            // 
+            swapLBL8.AutoSize = true;
+            swapLBL8.BackColor = SystemColors.Control;
+            swapLBL8.Font = new Font("Segoe UI", 12F);
+            swapLBL8.ForeColor = Color.Black;
+            swapLBL8.Location = new Point(616, 226);
+            swapLBL8.Name = "swapLBL8";
+            swapLBL8.Size = new Size(48, 21);
+            swapLBL8.TabIndex = 61;
+            swapLBL8.Text = "Swap";
+            swapLBL8.Click += swapLBL8_Click;
+            // 
             // Form3
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
             ClientSize = new Size(800, 450);
+            Controls.Add(sellLBL8);
+            Controls.Add(swapLBL8);
+            Controls.Add(sellLBL7);
+            Controls.Add(swapLBL7);
+            Controls.Add(sellLBL6);
+            Controls.Add(swapLBL6);
+            Controls.Add(sellLBL5);
+            Controls.Add(swapLBL5);
+            Controls.Add(sellLBL4);
+            Controls.Add(swapLBL4);
+            Controls.Add(sellLBL3);
+            Controls.Add(swapLBL3);
+            Controls.Add(sellLBL2);
+            Controls.Add(swapLBL2);
+            Controls.Add(sellLBL1);
+            Controls.Add(swapLBL1);
             Controls.Add(errorLBL);
             Controls.Add(revenueLBL);
             Controls.Add(workerPrice6);
@@ -672,5 +917,22 @@
         private System.Windows.Forms.Timer saveTimer;
         private Label revenueLBL;
         private Label errorLBL;
+        private System.Windows.Forms.Timer errorDecay;
+        private Label swapLBL1;
+        private Label sellLBL1;
+        private Label sellLBL2;
+        private Label swapLBL2;
+        private Label sellLBL3;
+        private Label swapLBL3;
+        private Label sellLBL4;
+        private Label swapLBL4;
+        private Label sellLBL5;
+        private Label swapLBL5;
+        private Label sellLBL6;
+        private Label swapLBL6;
+        private Label sellLBL7;
+        private Label swapLBL7;
+        private Label sellLBL8;
+        private Label swapLBL8;
     }
 }

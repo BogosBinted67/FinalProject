@@ -9,11 +9,11 @@ using System.Windows.Forms;
 namespace FinalProject.Forms
 {
 
-    public partial class form4 : Form
+    public partial class Form4 : Form
     {
         int page = 0;
         int[] book = new int[5];
-        public form4()
+        public Form4()
         {
             this.Controls.Add(WorkerCollection.CreateProfile(Properties.Resources.placeholder));
             InitializeComponent();
