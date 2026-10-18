@@ -90,6 +90,8 @@
             swapLBL7 = new Label();
             sellLBL8 = new Label();
             swapLBL8 = new Label();
+            notification = new PictureBox();
+            rebirthLabel = new Label();
             ((System.ComponentModel.ISupportInitialize)plot1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)plot3).BeginInit();
@@ -113,77 +115,94 @@
             ((System.ComponentModel.ISupportInitialize)shopMenu4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)shopMenu5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)shopMenu6).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)notification).BeginInit();
             SuspendLayout();
             // 
             // plot1
             // 
-            plot1.BackColor = SystemColors.ActiveBorder;
+            plot1.BackColor = Color.Transparent;
+            plot1.Image = Properties.Resources.plot;
             plot1.Location = new Point(154, 132);
             plot1.Name = "plot1";
             plot1.Size = new Size(100, 88);
+            plot1.SizeMode = PictureBoxSizeMode.StretchImage;
             plot1.TabIndex = 6;
             plot1.TabStop = false;
             // 
             // plot2
             // 
-            plot2.BackColor = SystemColors.ActiveBorder;
+            plot2.BackColor = Color.Transparent;
+            plot2.Image = Properties.Resources.plot;
             plot2.Location = new Point(277, 132);
             plot2.Name = "plot2";
             plot2.Size = new Size(100, 88);
+            plot2.SizeMode = PictureBoxSizeMode.StretchImage;
             plot2.TabIndex = 7;
             plot2.TabStop = false;
             // 
             // plot3
             // 
-            plot3.BackColor = SystemColors.ActiveBorder;
+            plot3.BackColor = Color.Transparent;
+            plot3.Image = Properties.Resources.plot;
             plot3.Location = new Point(405, 132);
             plot3.Name = "plot3";
             plot3.Size = new Size(100, 88);
+            plot3.SizeMode = PictureBoxSizeMode.StretchImage;
             plot3.TabIndex = 8;
             plot3.TabStop = false;
             // 
             // plot4
             // 
-            plot4.BackColor = SystemColors.ActiveBorder;
+            plot4.BackColor = Color.Transparent;
+            plot4.Image = Properties.Resources.plot;
             plot4.Location = new Point(530, 132);
             plot4.Name = "plot4";
             plot4.Size = new Size(100, 88);
+            plot4.SizeMode = PictureBoxSizeMode.StretchImage;
             plot4.TabIndex = 9;
             plot4.TabStop = false;
             // 
             // plot5
             // 
-            plot5.BackColor = SystemColors.ActiveBorder;
+            plot5.BackColor = Color.Transparent;
+            plot5.Image = Properties.Resources.plot;
             plot5.Location = new Point(154, 270);
             plot5.Name = "plot5";
             plot5.Size = new Size(100, 88);
+            plot5.SizeMode = PictureBoxSizeMode.StretchImage;
             plot5.TabIndex = 10;
             plot5.TabStop = false;
             // 
             // plot6
             // 
-            plot6.BackColor = SystemColors.ActiveBorder;
+            plot6.BackColor = Color.Transparent;
+            plot6.Image = Properties.Resources.plot;
             plot6.Location = new Point(277, 270);
             plot6.Name = "plot6";
             plot6.Size = new Size(100, 88);
+            plot6.SizeMode = PictureBoxSizeMode.StretchImage;
             plot6.TabIndex = 11;
             plot6.TabStop = false;
             // 
             // plot7
             // 
-            plot7.BackColor = SystemColors.ActiveBorder;
+            plot7.BackColor = Color.Transparent;
+            plot7.Image = Properties.Resources.plot;
             plot7.Location = new Point(405, 270);
             plot7.Name = "plot7";
             plot7.Size = new Size(100, 88);
+            plot7.SizeMode = PictureBoxSizeMode.StretchImage;
             plot7.TabIndex = 12;
             plot7.TabStop = false;
             // 
             // plot8
             // 
-            plot8.BackColor = SystemColors.ActiveBorder;
+            plot8.BackColor = Color.Transparent;
+            plot8.Image = Properties.Resources.plot;
             plot8.Location = new Point(530, 270);
             plot8.Name = "plot8";
             plot8.Size = new Size(100, 88);
+            plot8.SizeMode = PictureBoxSizeMode.StretchImage;
             plot8.TabIndex = 13;
             plot8.TabStop = false;
             // 
@@ -378,10 +397,12 @@
             // 
             // shopEnter
             // 
-            shopEnter.Image = Properties.Resources.placeholder;
+            shopEnter.BackColor = Color.Transparent;
+            shopEnter.Image = Properties.Resources.shop_icon;
             shopEnter.Location = new Point(716, 12);
             shopEnter.Name = "shopEnter";
             shopEnter.Size = new Size(72, 64);
+            shopEnter.SizeMode = PictureBoxSizeMode.StretchImage;
             shopEnter.TabIndex = 31;
             shopEnter.TabStop = false;
             shopEnter.Click += shopEnter_Click;
@@ -779,12 +800,38 @@
             swapLBL8.Text = "Swap";
             swapLBL8.Click += swapLBL8_Click;
             // 
+            // notification
+            // 
+            notification.BackColor = Color.Transparent;
+            notification.Image = Properties.Resources.notification_icon;
+            notification.Location = new Point(773, 12);
+            notification.Name = "notification";
+            notification.Size = new Size(15, 35);
+            notification.SizeMode = PictureBoxSizeMode.StretchImage;
+            notification.TabIndex = 63;
+            notification.TabStop = false;
+            // 
+            // rebirthLabel
+            // 
+            rebirthLabel.AutoSize = true;
+            rebirthLabel.Font = new Font("Segoe UI", 15F);
+            rebirthLabel.Location = new Point(108, 46);
+            rebirthLabel.Name = "rebirthLabel";
+            rebirthLabel.Size = new Size(65, 28);
+            rebirthLabel.TabIndex = 64;
+            rebirthLabel.Text = "label1";
+            rebirthLabel.Click += rebirthLabel_Click;
+            // 
             // Form3
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
+            BackgroundImage = Properties.Resources.BG;
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
+            Controls.Add(rebirthLabel);
+            Controls.Add(notification);
             Controls.Add(sellLBL8);
             Controls.Add(swapLBL8);
             Controls.Add(sellLBL7);
@@ -842,8 +889,10 @@
             Controls.Add(plot3);
             Controls.Add(plot2);
             Controls.Add(plot1);
+            DoubleBuffered = true;
             Name = "Form3";
-            Text = "Form3";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Game";
             Load += Form3_Load;
             ((System.ComponentModel.ISupportInitialize)plot1).EndInit();
             ((System.ComponentModel.ISupportInitialize)plot2).EndInit();
@@ -868,6 +917,7 @@
             ((System.ComponentModel.ISupportInitialize)shopMenu4).EndInit();
             ((System.ComponentModel.ISupportInitialize)shopMenu5).EndInit();
             ((System.ComponentModel.ISupportInitialize)shopMenu6).EndInit();
+            ((System.ComponentModel.ISupportInitialize)notification).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -934,5 +984,7 @@
         private Label swapLBL7;
         private Label sellLBL8;
         private Label swapLBL8;
+        private PictureBox notification;
+        private Label rebirthLabel;
     }
 }

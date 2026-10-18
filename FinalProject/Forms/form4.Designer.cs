@@ -38,6 +38,7 @@
             prevBut = new Button();
             nextBut = new Button();
             rarityLBL = new Label();
+            pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)profile1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)profile2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)profile3).BeginInit();
@@ -45,6 +46,7 @@
             ((System.ComponentModel.ISupportInitialize)profile5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)profile6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)profile7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // profile1
@@ -161,12 +163,27 @@
             rarityLBL.TabIndex = 9;
             rarityLBL.Text = "COMMON";
             // 
-            // form4
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = Properties.Resources.back_icon;
+            pictureBox1.Location = new Point(688, 12);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(100, 50);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 10;
+            pictureBox1.TabStop = false;
+            pictureBox1.Click += pictureBox1_Click;
+            // 
+            // Form4
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
+            BackgroundImage = Properties.Resources.BG;
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
+            Controls.Add(pictureBox1);
             Controls.Add(rarityLBL);
             Controls.Add(nextBut);
             Controls.Add(prevBut);
@@ -177,7 +194,8 @@
             Controls.Add(profile3);
             Controls.Add(profile2);
             Controls.Add(profile1);
-            Name = "form4";
+            DoubleBuffered = true;
+            Name = "Form4";
             Text = "form4";
             Load += form4_Load;
             ((System.ComponentModel.ISupportInitialize)profile1).EndInit();
@@ -187,6 +205,7 @@
             ((System.ComponentModel.ISupportInitialize)profile5).EndInit();
             ((System.ComponentModel.ISupportInitialize)profile6).EndInit();
             ((System.ComponentModel.ISupportInitialize)profile7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -203,5 +222,6 @@
         private Button prevBut;
         private Button nextBut;
         private Label rarityLBL;
+        private PictureBox pictureBox1;
     }
 }

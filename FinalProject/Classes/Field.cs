@@ -21,12 +21,12 @@ public class Field
 
     public static void Swap( ref List<Worker> plot, int currentWorker, int targetWorker)
     {
-        //(plot[currentWorker], plot[TargetWorker]) = (plot[currentWorker], plot[TargetWorker]);
-        Debug.WriteLine("Plot List: "+ plot.Count);
-        plot.RemoveAt(currentWorker);
-        plot.RemoveAt(targetWorker);
         Worker curentSwapWorker = new Worker(plot[currentWorker].WorkerType, plot[currentWorker].WorkerRarity);
         Worker targetSwapWorker = new Worker(plot[targetWorker].WorkerType, plot[targetWorker].WorkerRarity);
+        //(plot[currentWorker], plot[TargetWorker]) = (plot[currentWorker], plot[TargetWorker]);
+        Debug.WriteLine("Plot List: "+ plot.Count);
+        plot.RemoveAt(0);
+        plot.RemoveAt(0);
         plot.Insert(targetWorker, curentSwapWorker);
         plot.Insert(currentWorker,targetSwapWorker);
     }

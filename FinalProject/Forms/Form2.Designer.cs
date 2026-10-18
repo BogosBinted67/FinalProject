@@ -74,65 +74,65 @@
             file3LBL.Text = "No Data";
             file3LBL.Click += label3_Click;
             // 
-            // textBox1
+            // file1TXTBX
             // 
             file1TXTBX.Location = new Point(326, 108);
-            file1TXTBX.Name = "textBox1";
+            file1TXTBX.Name = "file1TXTBX";
             file1TXTBX.Size = new Size(224, 23);
             file1TXTBX.TabIndex = 3;
             file1TXTBX.TextChanged += textBox1_TextChanged;
             file1TXTBX.KeyDown += textBox1_KeyDown;
             // 
-            // label4
+            // errorLBL
             // 
             errorLBL.AutoSize = true;
             errorLBL.Location = new Point(368, 49);
-            errorLBL.Name = "label4";
+            errorLBL.Name = "errorLBL";
             errorLBL.Size = new Size(0, 15);
             errorLBL.TabIndex = 4;
             // 
-            // textBox2
+            // file2TXTBX
             // 
             file2TXTBX.Location = new Point(326, 191);
-            file2TXTBX.Name = "textBox2";
+            file2TXTBX.Name = "file2TXTBX";
             file2TXTBX.Size = new Size(224, 23);
             file2TXTBX.TabIndex = 5;
             file2TXTBX.TextChanged += textBox2_TextChanged;
             file2TXTBX.KeyDown += textBox2_KeyDown;
             // 
-            // textBox3
+            // file3TXTBX
             // 
             file3TXTBX.Location = new Point(326, 278);
-            file3TXTBX.Name = "textBox3";
+            file3TXTBX.Name = "file3TXTBX";
             file3TXTBX.Size = new Size(224, 23);
             file3TXTBX.TabIndex = 6;
             file3TXTBX.TextChanged += textBox3_TextChanged;
             file3TXTBX.KeyDown += textBox3_KeyDown;
             // 
-            // button1
+            // file1BUT
             // 
             file1BUT.Location = new Point(556, 108);
-            file1BUT.Name = "button1";
+            file1BUT.Name = "file1BUT";
             file1BUT.Size = new Size(75, 23);
             file1BUT.TabIndex = 7;
             file1BUT.Text = "Submit";
             file1BUT.UseVisualStyleBackColor = true;
             file1BUT.Click += button1_Click;
             // 
-            // button2
+            // file2BUT
             // 
             file2BUT.Location = new Point(556, 191);
-            file2BUT.Name = "button2";
+            file2BUT.Name = "file2BUT";
             file2BUT.Size = new Size(75, 23);
             file2BUT.TabIndex = 8;
             file2BUT.Text = "Submit";
             file2BUT.UseVisualStyleBackColor = true;
             file2BUT.Click += button2_Click;
             // 
-            // button3
+            // file3BUT
             // 
             file3BUT.Location = new Point(556, 278);
-            file3BUT.Name = "button3";
+            file3BUT.Name = "file3BUT";
             file3BUT.Size = new Size(75, 23);
             file3BUT.TabIndex = 9;
             file3BUT.Text = "Submit";
@@ -143,6 +143,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = Properties.Resources.BG;
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
             Controls.Add(file3BUT);
             Controls.Add(file2BUT);
@@ -154,6 +156,7 @@
             Controls.Add(file3LBL);
             Controls.Add(file2LBL);
             Controls.Add(file1LBL);
+            DoubleBuffered = true;
             Name = "Form2";
             Text = "Form2";
             KeyDown += textBox1_KeyDown;

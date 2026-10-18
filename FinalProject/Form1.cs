@@ -17,13 +17,13 @@ namespace FinalProject
         {
 
 
-            Worker pop = new Worker(Worker.Type.Pop, Worker.Rarity.Epic);
+            //Worker pop = new Worker(Worker.Type.Pop, Worker.Rarity.Epic);
             InitializeComponent();
-            this.Controls.Add(WorkerCollection.CreateProfile(pop.WorkerSprite));
-            Debug.WriteLine("Type: " + pop.WorkerType);
-            Debug.WriteLine("Type: " + pop.WorkerRarity);
-            Debug.WriteLine("Money: " + pop.MoneyProd);
-            Debug.WriteLine("Sell: " + pop.SellValue);
+            //this.Controls.Add(WorkerCollection.CreateProfile(pop.WorkerSprite));
+            //Debug.WriteLine("Type: " + pop.WorkerType);
+            //Debug.WriteLine("Type: " + pop.WorkerRarity);
+            //Debug.WriteLine("Money: " + pop.MoneyProd);
+           // Debug.WriteLine("Sell: " + pop.SellValue);
             
 
         }

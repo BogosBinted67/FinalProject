@@ -316,7 +316,7 @@
             }
             return sprite;
         }
-        private int GetCollected(Type workertype, Rarity workerrarity)
+        private static int GetCollected(Type workertype, Rarity workerrarity)
         {
             int workerIndex = 0;
             switch (workerrarity)

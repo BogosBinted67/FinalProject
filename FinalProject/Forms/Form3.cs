@@ -27,7 +27,6 @@ namespace FinalProject.Forms
         int wClick6 = 0;
         int wClick7 = 0;
         int wClick8 = 0;
-
         int sCountdown = 5;
         int shopReset = 180; // timer will increment every second
         int saveTime = 5;
@@ -35,21 +34,20 @@ namespace FinalProject.Forms
         int revTick = 0;
         int errorTick = 0;
         int errorReset = 10;
-        int plotCount = 0;
-        double revenue = 5000000;
-        int rebirth = 0;
-        public double multiplier = 1.0;
-        bool completedTutorial = false;
-        int tutFlag = 0;
-        bool[] plotPurchase = new bool[7];
-        bool[] shopPurchased = new bool[6];
+        int plotLimit = 1; // save
+        double revenue = 5000000; // save
+        int rebirth = 0; // save
+        double rGoal = 1000000000;
+        public double multiplier = 1.0; // save
+        bool completedTutorial = false; //save
+        bool[] plotPurchase = new bool[7]; //save
+        bool[] shopPurchased = new bool[6]; // save
 
-        bool[] plotOccupancy = new bool[8];
 
-        List<Worker> fieldWorkers = new List<Worker>();
+        List<Worker> fieldWorkers = new List<Worker>(); // save
         List<Worker> shopWorkers = new List<Worker>();
         new Field field = new Field();
-        int plotLimit = 1;
+
         #region SWAP_FUNCTION
         int currentWorker = 0;
         int targetWorker = 0;
@@ -66,8 +64,8 @@ namespace FinalProject.Forms
             DisplayPlotPrice();
             ResetPurchase();
             HideWorkerOptions();
-            DisplayWorker();
-
+            DisplayWorker();S
+            DisplayRebirth();
         }
 
 
@@ -122,6 +120,7 @@ namespace FinalProject.Forms
             if (completedTutorial == true)
             {
                 shopTimer.Start();
+                notification.Hide();
             }
 
             revGen.Start();
@@ -243,7 +242,7 @@ namespace FinalProject.Forms
             status6.Text = field.PlotPrice[5].ToString("C", CultureInfo.GetCultureInfo("en-US"));
             status7.Text = field.PlotPrice[6].ToString("C", CultureInfo.GetCultureInfo("en-US"));
         }
-        //to do hide labels but only if they haven't been purchased.
+        
         void DisplayStatus()
         {
             if (plotPurchase[0] == false)
@@ -312,6 +311,7 @@ namespace FinalProject.Forms
             HideStatus();
             DisplayPrice();
             HideWorkerOptions();
+            HideRebirth();
         }
         void CloseShop()
         {
@@ -320,6 +320,7 @@ namespace FinalProject.Forms
             DisplayWorker();
             DisplayStatus();
             HidePrice();
+            DisplayRebirth();
         }
         void HideWorkerOptions()
         {
@@ -444,7 +445,7 @@ namespace FinalProject.Forms
                 if (shopPurchased[2] == true)
                 {
                     workerPrice3.Text = "SOLD";
-                    workerPrice4.ForeColor = Color.Red;
+                    workerPrice3.ForeColor = Color.Red;
                 }
 
             }
@@ -513,21 +514,27 @@ namespace FinalProject.Forms
 
             }
             ResetPurchase();
+            notification.Hide();
             shopMenu1.Image = shopWorkers[0].WorkerSprite;
             workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             workerPrice1.ForeColor = Color.Black;
+
             shopMenu2.Image = shopWorkers[1].WorkerSprite;
             workerPrice2.Text = shopWorkers[1].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             workerPrice2.ForeColor = Color.Black;
+
             shopMenu3.Image = shopWorkers[2].WorkerSprite;
             workerPrice3.Text = shopWorkers[2].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             workerPrice3.ForeColor = Color.Black;
+
             shopMenu4.Image = shopWorkers[3].WorkerSprite;
             workerPrice4.Text = shopWorkers[3].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             workerPrice4.ForeColor = Color.Black;
+
             shopMenu5.Image = shopWorkers[4].WorkerSprite;
             workerPrice5.Text = shopWorkers[4].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             workerPrice5.ForeColor = Color.Black;
+
             shopMenu6.Image = shopWorkers[5].WorkerSprite;
             workerPrice6.Text = shopWorkers[5].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
             workerPrice6.ForeColor = Color.Black;
@@ -535,6 +542,22 @@ namespace FinalProject.Forms
         void DisplayRevenue(ref double rev)
         {
             revenueLBL.Text = rev.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+        }
+        void DisplayRebirth()
+        {
+            rebirthLabel.Show();
+            rebirthLabel.Text = rGoal.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+        }
+        void HideRebirth()
+        {
+            rebirthLabel.Hide();
+        }
+        void Rebirth()
+        {
+            if (revenue >= rebirth)
+            {
+                rebirthLabel.ForeColor = Color.Green;
+            }
         }
 
         void CheckBalance(ref double balance, ref int workerIndex, int shopIndex)
@@ -588,18 +611,23 @@ namespace FinalProject.Forms
 
             shopMenu1.Image = shopWorkers[0].WorkerSprite;
             workerPrice1.Text = shopWorkers[0].Cost.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+
             shopMenu2.Image = null;
             workerPrice2.Text = "SOLD";
             workerPrice2.ForeColor = Color.Red;
+
             shopMenu3.Image = null;
             workerPrice3.Text = "SOLD";
             workerPrice3.ForeColor = Color.Red;
+
             shopMenu4.Image = null;
             workerPrice4.Text = "SOLD";
             workerPrice4.ForeColor = Color.Red;
+
             shopMenu5.Image = null;
             workerPrice5.Text = "SOLD";
             workerPrice5.ForeColor = Color.Red;
+
             shopMenu6.Image = null;
             workerPrice6.Text = "SOLD";
             workerPrice6.ForeColor = Color.Red;
@@ -783,7 +811,7 @@ namespace FinalProject.Forms
                 wClick1++;
                 if (wClick1 == 1)
                 {
-                    swapLBL1.Show();
+                    //swapLBL1.Show();
                     sellLBL1.Show();
                 }
                 else if (wClick1 > 1)
@@ -797,7 +825,7 @@ namespace FinalProject.Forms
             {
                 targetWorker = 0;
                 targetWorkerSet = true;
-               
+
 
             }
 
@@ -811,7 +839,7 @@ namespace FinalProject.Forms
                 wClick2++;
                 if (wClick2 == 1)
                 {
-                    swapLBL2.Show();
+                    //swapLBL2.Show();
                     sellLBL2.Show();
                 }
                 else if (wClick2 > 1)
@@ -841,7 +869,7 @@ namespace FinalProject.Forms
                 wClick3++;
                 if (wClick3 == 1)
                 {
-                    swapLBL3.Show();
+                    //swapLBL3.Show();
                     sellLBL3.Show();
                 }
                 else if (wClick3 > 1)
@@ -866,7 +894,7 @@ namespace FinalProject.Forms
                 wClick4++;
                 if (wClick4 == 1)
                 {
-                    swapLBL4.Show();
+                    //swapLBL4.Show();
                     sellLBL4.Show();
                 }
                 else if (wClick4 > 1)
@@ -891,12 +919,12 @@ namespace FinalProject.Forms
                 wClick5++;
                 if (wClick5 == 1)
                 {
-                    swapLBL5.Show();
+                    //swapLBL5.Show();
                     sellLBL5.Show();
                 }
                 else if (wClick5 > 1)
                 {
-                    swapLBL5.Hide();
+                   // swapLBL5.Hide();
                     sellLBL5.Hide();
                     wClick5 = 0;
                 }
@@ -912,11 +940,11 @@ namespace FinalProject.Forms
         private void worker6_Click(object sender, EventArgs e)
         {
             if (swap == false)
-            {   
+            {
                 wClick6++;
                 if (wClick6 == 1)
                 {
-                    swapLBL6.Show();
+                   // swapLBL6.Show();
                     sellLBL6.Show();
                     targetWorker = 5;
                 }
@@ -942,7 +970,7 @@ namespace FinalProject.Forms
             {
                 if (wClick7 == 1)
                 {
-                    swapLBL7.Show();
+                    //swapLBL7.Show();
                     sellLBL7.Show();
                     targetWorker = 6;
                 }
@@ -968,7 +996,7 @@ namespace FinalProject.Forms
             {
                 if (wClick8 == 1)
                 {
-                    swapLBL8.Show();
+                    //swapLBL8.Show();
                     sellLBL8.Show();
                     targetWorker = 7;
                 }
@@ -1073,42 +1101,99 @@ namespace FinalProject.Forms
                 revenue += fieldWorkers[0].SellValue;
                 worker1.Image = null;
             }
-            
+
         }
 
         private void sellLBL2_Click(object sender, EventArgs e)
         {
-            
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(1);
+                revenue += fieldWorkers[1].SellValue;
+                worker2.Image = null;
+            }
         }
 
         private void sellLBL3_Click(object sender, EventArgs e)
         {
-            
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(2);
+                revenue += fieldWorkers[2].SellValue;
+                worker3.Image = null;
+            }
         }
 
         private void sellLBL4_Click(object sender, EventArgs e)
         {
-            
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(3);
+                revenue += fieldWorkers[3].SellValue;
+                worker4.Image = null;
+            }
         }
 
         private void sellLBL5_Click(object sender, EventArgs e)
         {
-            
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(4);
+                revenue += fieldWorkers[4].SellValue;
+                worker5.Image = null;
+            }
         }
 
         private void sellLBL6_Click(object sender, EventArgs e)
         {
-            
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(5);
+                revenue += fieldWorkers[5].SellValue;
+                worker6.Image = null;
+            }
         }
 
         private void sellLBL7_Click(object sender, EventArgs e)
         {
-            
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(6);
+                revenue += fieldWorkers[6].SellValue;
+                worker7.Image = null;
+            }
         }
 
         private void sellLBL8_Click(object sender, EventArgs e)
         {
-            
+            if (fieldWorkers.Count != 0)
+            {
+                fieldWorkers.RemoveAt(7);
+                revenue += fieldWorkers[7].SellValue;
+                worker8.Image = null;
+            }
+        }
+
+        private void rebirthLabel_Click(object sender, EventArgs e)
+        {
+            if (revenue >= rebirth)
+            {
+                worker1.Image = null;
+                worker2.Image = null;
+                worker3.Image = null;
+                worker4.Image = null;
+                worker5.Image = null;
+                worker6.Image = null;
+                worker7.Image = null;
+                worker8.Image = null;
+                fieldWorkers.Clear();
+                
+                rebirthLabel.ForeColor = Color.Black;
+                rebirth++;
+                rGoal = (rGoal * rebirth) + 0.25;
+                revenue = 0;
+
+            }
         }
     }
 }

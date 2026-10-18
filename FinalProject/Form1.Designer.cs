@@ -30,9 +30,6 @@ namespace FinalProject
         /// </summary>
         private void InitializeComponent()
         {
-            
-
-            
             label1 = new Label();
             button1 = new Button();
             button2 = new Button();
@@ -42,7 +39,9 @@ namespace FinalProject
             // label1
             // 
             label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
             label1.Font = new Font("Lucida Console", 30F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.Black;
             label1.Location = new Point(239, 128);
             label1.Name = "label1";
             label1.Size = new Size(329, 40);
@@ -83,12 +82,16 @@ namespace FinalProject
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = Properties.Resources.BG;
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(label1);
+            DoubleBuffered = true;
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
             ResumeLayout(false);
             PerformLayout();
