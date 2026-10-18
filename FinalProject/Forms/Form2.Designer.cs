@@ -158,6 +158,7 @@
             Controls.Add(file1LBL);
             DoubleBuffered = true;
             Name = "Form2";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Form2";
             KeyDown += textBox1_KeyDown;
             ResumeLayout(false);

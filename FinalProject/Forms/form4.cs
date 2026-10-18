@@ -1,4 +1,5 @@
-﻿using FinalProject.Properties;
+﻿using FinalProject.Classes;
+using FinalProject.Properties;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,8 +11,8 @@ using System.Windows.Forms;
 
 namespace FinalProject.Forms
 {
-    
-    public partial class Form4 : Form
+
+    public partial class Form4 : Form, IFormLoading
     {
         Form3 f3;
         int page = Math.Clamp(1, 1, 5);
@@ -136,25 +137,26 @@ namespace FinalProject.Forms
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-            GoToForm3();
+            GoToForm(f3);
         }
-        void GoToForm3()
+
+        public void GoToForm(Form form)
         {
-            if (f3 is null)
+            if (form is null)
             {
-                f3 = new Form3();
-                f3.FormClosed += f3_FormClosed;
+                form = new Form3();
+                form.FormClosed += FormClosed;
             }
 
-            f3.Show(this);
+            form.Show(this);
             this.Hide();
         }
 
-        void f3_FormClosed(object sender, FormClosedEventArgs e)
+   
+        public void FormClosed(object sender, FormClosedEventArgs e)
         {
             f3 = null;
             Show();
         }
-
     }
 }

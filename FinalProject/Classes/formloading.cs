@@ -6,6 +6,8 @@ namespace FinalProject.Classes
 {
    public interface IFormLoading
     {
-        void LoadForm();
+        public void GoToForm(Form form);
+
+        public void FormClosed(object sender, FormClosedEventArgs e);
     }
 }

@@ -1,4 +1,5 @@
-﻿using FinalProject.Properties;
+﻿using FinalProject.Classes;
+using FinalProject.Properties;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,11 +14,12 @@ using static System.Windows.Forms.Design.AxImporter;
 
 namespace FinalProject.Forms
 {
-    public partial class Form3 : Form
+    public partial class Form3 : Form, IFormLoading
     {
 
         Form1 f1;
         Form4 f4;
+        bool goTO4 = false;
         int shopClick = 0;
         int wClick1 = 0;
         int wClick2 = 0;
@@ -37,16 +39,15 @@ namespace FinalProject.Forms
         int plotLimit = 1; // save
         double revenue = 5000000; // save
         int rebirth = 0; // save
-        double rGoal = 1000000000;
+        double rGoal = 100; //1000000000;
         public double multiplier = 1.0; // save
         bool completedTutorial = false; //save
         bool[] plotPurchase = new bool[7]; //save
-        bool[] shopPurchased = new bool[6]; // save
-
+        bool[] shopPurchased = new bool[6];
 
         List<Worker> fieldWorkers = new List<Worker>(); // save
         List<Worker> shopWorkers = new List<Worker>();
-        new Field field = new Field();
+        Field field = new Field();
 
         #region SWAP_FUNCTION
         int currentWorker = 0;
@@ -57,6 +58,84 @@ namespace FinalProject.Forms
         public Form3()
         {
             InitializeComponent();
+
+        }
+
+        Save saveGame = new Save();
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBox1.SelectedIndex == 0)
+            {
+                GoToForm(f1);
+            }
+            else if (comboBox1.SelectedIndex == 1)
+            {
+                Application.Exit();
+            }
+        }
+        public void GoToForm(Form form)
+        {
+            if (form is null)
+            {
+                if (goTO4 == true)
+                {
+                    form = new Form4();
+                }
+                else
+                {
+                    form = new Form1();
+                }
+
+                form.FormClosed += FormClosed;
+            }
+
+            form.Show(this);
+            this.Hide();
+        }
+        public void FormClosed(object sender, FormClosedEventArgs e)
+        {
+
+            if (goTO4 == true)
+            {
+                f4 = null;
+                goTO4 = false;
+            }
+            else
+            {
+                f1 = null;
+            }
+            Show();
+        }
+
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+            goTO4 = true;
+            GoToForm(f4);
+            shopTimer.Stop();
+            revGen.Stop();
+        }
+
+
+        private void Form3_Load(object sender, EventArgs e)
+        {
+            GameManager.SaveWorker = new List<Worker>(fieldWorkers);
+            GameManager.SaveMoney = revenue;
+            GameManager.SavePlotLimit = plotLimit;
+            GameManager.SaveRebirth = rebirth;
+            GameManager.SaveRebirthGoal = rGoal;
+            GameManager.SaveMultiplier = multiplier;
+            GameManager.SaveCompletedTutorial = completedTutorial;
+            for (int i = 0; i < plotPurchase.Length; i++)
+            {
+                GameManager.SavePlotPurchase[i] = plotPurchase[i];
+            }
+
+
+            RunTimeSet();
+
+            saveTimer.Start();
             errorLBL.Text = string.Empty;
             HideWorker();
             CloseShop();
@@ -64,71 +143,109 @@ namespace FinalProject.Forms
             DisplayPlotPrice();
             ResetPurchase();
             HideWorkerOptions();
-            DisplayWorker();S
+            DisplayWorker();
             DisplayRebirth();
-        }
-
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comboBox1.SelectedIndex == 0)
-            {
-                if (f1 is null)
-                {
-                    f1 = new Form1();
-                    //f1.FormClosed += f1_FormClosed;
-                }
-
-                f1.Show(this);
-                this.Hide();
-            }
-            else if (comboBox1.SelectedIndex == 1)
-            {
-                Application.Exit();
-            }
-        }
-        void f1_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            f1 = null;
-            Show();
-        }
-
-        // end of plots
-
-        private void label8_Click(object sender, EventArgs e)
-        {
-            if (f4 is null)
-            {
-                f4 = new Form4();
-                f4.FormClosed += f4_FormClosed;
-            }
-
-            f4.Show(this);
-            shopTimer.Stop();
-            revGen.Stop();
-            this.Hide();
-        }
-
-        void f4_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            f4 = null;
-            Show();
-        }
-
-        private void Form3_Load(object sender, EventArgs e)
-        {
             if (completedTutorial == true)
             {
                 shopTimer.Start();
                 notification.Hide();
             }
-
             revGen.Start();
-            Debug.WriteLine("revGen Start!");
+
 
             //set values when the file is loaded in.
-        }
 
+
+            //Debug.WriteLine("revGen Start!");
+
+        }
+        private void saveTimer_Tick(object sender, EventArgs e)
+        {
+            saveTick++;
+            if (saveTick >= saveTime)
+            {
+                RunTimeSave();
+                FileSave();
+                saveTick = 0;
+            }
+
+        }
+        void RunTimeSet()
+        {
+            fieldWorkers = GameManager.SaveWorker;
+            LoadWorkerSprite(fieldWorkers);
+            revenue = GameManager.SaveMoney;
+            plotLimit = GameManager.SavePlotLimit;
+            rebirth = GameManager.SaveRebirth;
+            rGoal = GameManager.SaveRebirthGoal;
+            multiplier = GameManager.SaveMultiplier;
+            completedTutorial = GameManager.SaveCompletedTutorial;
+            for (int i = 0; i < plotPurchase.Length; i++)
+            {
+
+                plotPurchase[i] = GameManager.SavePlotPurchase[i];
+
+            }
+
+        }
+        void RunTimeSave()
+        {
+            GameManager.SaveWorker = new List<Worker>(fieldWorkers);
+            GameManager.SaveMoney = revenue;
+            GameManager.SavePlotLimit = plotLimit;
+            GameManager.SaveRebirth = rebirth;
+            GameManager.SaveRebirthGoal = rGoal;
+            GameManager.SaveMultiplier = multiplier;
+            GameManager.SaveCompletedTutorial = completedTutorial;
+            for (int i = 0; i < plotPurchase.Length; i++)
+            {
+                GameManager.SavePlotPurchase[i] = plotPurchase[i];
+            }
+        }
+        void FileSave()
+        {
+            saveGame.SaveWorker = new List<Worker>(fieldWorkers);
+            saveGame.SaveMoney = revenue;
+            saveGame.SavePlotLimit = plotLimit;
+            saveGame.SaveRebirth = rebirth;
+            saveGame.SaveRebirthGoal = rGoal;
+            saveGame.SaveMultiplier = multiplier;
+            saveGame.SaveCompletedTutorial = completedTutorial;
+            for (int i = 0; i < plotPurchase.Length; i++)
+            {
+                saveGame.SavePlotPurchase[i] = plotPurchase[i];
+            }
+            if (GameManager.file1 == true)
+            {
+                SaveData(1);
+            }
+            else if (GameManager.file2 == true)
+            {
+                SaveData(2);
+            }
+            else if (GameManager.file3 == true)
+            {
+                SaveData(3);
+            }
+
+
+
+        }
+        JsonSerializerOptions options = new JsonSerializerOptions
+        {
+            WriteIndented = true
+        };
+        void SaveData(int fileID)
+        {
+
+
+            string fileName = $"file{fileID}.json";
+            string filePath = Path.Combine(Application.StartupPath, fileName);
+
+
+            string jsonString = JsonSerializer.Serialize(saveGame, options);
+            File.WriteAllText(filePath, jsonString);
+        }
         private void shopEnter_Click(object sender, EventArgs e)
         {
 
@@ -179,8 +296,6 @@ namespace FinalProject.Forms
         }
         void DisplayWorker()
         {
-
-
             worker1.Show();
 
             if (plotPurchase[0] == true)
@@ -242,7 +357,7 @@ namespace FinalProject.Forms
             status6.Text = field.PlotPrice[5].ToString("C", CultureInfo.GetCultureInfo("en-US"));
             status7.Text = field.PlotPrice[6].ToString("C", CultureInfo.GetCultureInfo("en-US"));
         }
-        
+
         void DisplayStatus()
         {
             if (plotPurchase[0] == false)
@@ -375,32 +490,13 @@ namespace FinalProject.Forms
                 revenue += (workerRev * multiplier);
 
                 DisplayRevenue(ref revenue);
-                //revenueLBL.Refresh();
+                RebirthAvailable();
                 revTick = 0;
             }
 
         }
 
-        private void saveTimer_Tick(object sender, EventArgs e)
-        {
-            saveTick++;
-            if (saveTick == saveTime)
-            {
-                // save the amount of money generated
-                // save what workers are in plots
-                // save any powerups you have 
-                // save rebirth
 
-            }
-
-        }
-
-        void SaveData(int fileID)
-        {
-            string filePath = Path.Combine(Application.StartupPath, $"file{fileID}.json");
-            //string json = JsonSerializer.Serialize(SaveMoney., options);
-            //File.WriteAllText(filepath,)
-        }
 
         private void shopMenu1_Click(object sender, EventArgs e)
         {
@@ -541,18 +637,26 @@ namespace FinalProject.Forms
         }
         void DisplayRevenue(ref double rev)
         {
-            revenueLBL.Text = rev.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+
+            if (multiplier > 1)
+            {
+                revenueLBL.Text = rev.ToString("C", CultureInfo.GetCultureInfo("en-US")) + " x" + multiplier.ToString("F1");
+            }
+            else
+            {
+                revenueLBL.Text = rev.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            }
         }
         void DisplayRebirth()
         {
             rebirthLabel.Show();
-            rebirthLabel.Text = rGoal.ToString("C", CultureInfo.GetCultureInfo("en-US"));
+            rebirthLabel.Text = $"Rebirth: " + rGoal.ToString("C", CultureInfo.GetCultureInfo("en-US"));
         }
         void HideRebirth()
         {
             rebirthLabel.Hide();
         }
-        void Rebirth()
+        void RebirthAvailable()
         {
             if (revenue >= rebirth)
             {
@@ -579,7 +683,7 @@ namespace FinalProject.Forms
                             int work = workerIndex + 1;
                             Debug.WriteLine("Workers: " + work);
                             balance -= shopWorkers[shopIndex].Cost;
-                            SetFieldWorker(workerIndex, worker);
+                            SetWorkerSprite(workerIndex, worker);
                             Debug.WriteLine(balance);
                         }
                         else
@@ -633,7 +737,7 @@ namespace FinalProject.Forms
             workerPrice6.ForeColor = Color.Red;
 
         }
-        void SetFieldWorker(int index, Worker getWorker)
+        void SetWorkerSprite(int index, Worker getWorker)
         {
             if (index == 0)
             {
@@ -667,6 +771,46 @@ namespace FinalProject.Forms
             {
                 worker8.Image = getWorker.WorkerSprite;
             }
+        }
+        void LoadWorkerSprite(List<Worker> getWorker)
+        {
+            for (int i = 0; i < getWorker.Count; i++)
+            {
+                if (i == 0)
+                {
+                    worker1.Image = getWorker[i].WorkerSprite;
+                }
+                else if (i == 1)
+                {
+                    worker2.Image = getWorker[i].WorkerSprite;
+                }
+                else if (i == 2)
+                {
+                    worker3.Image = getWorker[i].WorkerSprite;
+                }
+                else if (i == 3)
+                {
+                    worker4.Image = getWorker[i].WorkerSprite;
+                }
+                else if (i == 4)
+                {
+                    worker5.Image = getWorker[i].WorkerSprite;
+                }
+                else if (i == 5)
+                {
+                    worker6.Image = getWorker[i].WorkerSprite;
+                }
+                else if (i == 6)
+                {
+                    worker7.Image = getWorker[i].WorkerSprite;
+                }
+                else if (i == 7)
+                {
+                    worker8.Image = getWorker[i].WorkerSprite;
+                }
+            }
+
+
         }
 
         private void status1_Click(object sender, EventArgs e)
@@ -812,7 +956,7 @@ namespace FinalProject.Forms
                 if (wClick1 == 1)
                 {
                     //swapLBL1.Show();
-                    sellLBL1.Show();
+                    //sellLBL1.Show();
                 }
                 else if (wClick1 > 1)
                 {
@@ -840,7 +984,7 @@ namespace FinalProject.Forms
                 if (wClick2 == 1)
                 {
                     //swapLBL2.Show();
-                    sellLBL2.Show();
+                    // sellLBL2.Show();
                 }
                 else if (wClick2 > 1)
                 {
@@ -870,7 +1014,7 @@ namespace FinalProject.Forms
                 if (wClick3 == 1)
                 {
                     //swapLBL3.Show();
-                    sellLBL3.Show();
+                    //sellLBL3.Show();
                 }
                 else if (wClick3 > 1)
                 {
@@ -895,7 +1039,7 @@ namespace FinalProject.Forms
                 if (wClick4 == 1)
                 {
                     //swapLBL4.Show();
-                    sellLBL4.Show();
+                    //sellLBL4.Show();
                 }
                 else if (wClick4 > 1)
                 {
@@ -920,11 +1064,11 @@ namespace FinalProject.Forms
                 if (wClick5 == 1)
                 {
                     //swapLBL5.Show();
-                    sellLBL5.Show();
+                    //sellLBL5.Show();
                 }
                 else if (wClick5 > 1)
                 {
-                   // swapLBL5.Hide();
+                    // swapLBL5.Hide();
                     sellLBL5.Hide();
                     wClick5 = 0;
                 }
@@ -944,8 +1088,8 @@ namespace FinalProject.Forms
                 wClick6++;
                 if (wClick6 == 1)
                 {
-                   // swapLBL6.Show();
-                    sellLBL6.Show();
+                    // swapLBL6.Show();
+                    //sellLBL6.Show();
                     targetWorker = 5;
                 }
                 else if (wClick6 > 1)
@@ -971,7 +1115,7 @@ namespace FinalProject.Forms
                 if (wClick7 == 1)
                 {
                     //swapLBL7.Show();
-                    sellLBL7.Show();
+                    //sellLBL7.Show();
                     targetWorker = 6;
                 }
                 else if (wClick7 > 1)
@@ -997,7 +1141,7 @@ namespace FinalProject.Forms
                 if (wClick8 == 1)
                 {
                     //swapLBL8.Show();
-                    sellLBL8.Show();
+                    //sellLBL8.Show();
                     targetWorker = 7;
                 }
                 else if (wClick8 > 1)
@@ -1178,7 +1322,11 @@ namespace FinalProject.Forms
         {
             if (revenue >= rebirth)
             {
-                worker1.Image = null;
+                fieldWorkers.Clear();
+                Worker rebirthWorker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
+                worker1.Image = rebirthWorker.WorkerSprite;
+                fieldWorkers.Add(rebirthWorker);
+                Debug.WriteLine("RebirthWorker: " + fieldWorkers.Count);
                 worker2.Image = null;
                 worker3.Image = null;
                 worker4.Image = null;
@@ -1186,12 +1334,13 @@ namespace FinalProject.Forms
                 worker6.Image = null;
                 worker7.Image = null;
                 worker8.Image = null;
-                fieldWorkers.Clear();
-                
                 rebirthLabel.ForeColor = Color.Black;
                 rebirth++;
-                rGoal = (rGoal * rebirth) + 0.25;
+                rGoal = (rGoal * rebirth) * 1.2;
+                double rMult = rGoal * 0.2;
+                multiplier += rMult;
                 revenue = 0;
+                DisplayRebirth();
 
             }
         }

@@ -196,6 +196,7 @@
             Controls.Add(profile1);
             DoubleBuffered = true;
             Name = "Form4";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "form4";
             Load += form4_Load;
             ((System.ComponentModel.ISupportInitialize)profile1).EndInit();

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FinalProject.Classes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,7 +10,7 @@ using System.Windows.Forms;
 
 namespace FinalProject.Forms
 {
-    public partial class Form2 : Form
+    public partial class Form2 : Form , IFormLoading
     {
 
         Form3 f3;
@@ -37,7 +38,7 @@ namespace FinalProject.Forms
             }
             else
             {
-                GoToForm3();
+                GoToForm(f3);
             }
 
         }
@@ -51,7 +52,7 @@ namespace FinalProject.Forms
             }
             else
             {
-                GoToForm3();
+                GoToForm(f3);
             }
 
         }
@@ -65,23 +66,22 @@ namespace FinalProject.Forms
             }
             else
             {
-                GoToForm3();
+                GoToForm(f3);
             }
 
         }
-        void GoToForm3()
+        public void GoToForm(Form form)
         {
-            if (f3 is null)
+            if (form is null)
             {
-                f3 = new Form3();
-                f3.FormClosed += f3_FormClosed;
+                form = new Form3();
+                form.FormClosed += FormClosed;
             }
 
-            f3.Show(this);
+            form.Show(this);
             this.Hide();
         }
-
-        void f3_FormClosed(object sender, FormClosedEventArgs e)
+        public void FormClosed(object sender, FormClosedEventArgs e)
         {
             f3 = null;
             Show();
@@ -113,7 +113,7 @@ namespace FinalProject.Forms
                 GameManager.FileName1 = file1TXTBX.Text;
                 //set this for file one and vice versa for the others.
                 fOne = true;
-                GoToForm3();
+                GoToForm(f3);
             }
             else
             {
@@ -142,7 +142,7 @@ namespace FinalProject.Forms
                 file2BUT.Hide();
                 GameManager.FileName2 = file1TXTBX.Text;
                 fTwo = true;
-                GoToForm3();
+                GoToForm(f3);
             }
             else
             {
@@ -171,7 +171,7 @@ namespace FinalProject.Forms
                 file3BUT.Hide();
                 GameManager.FileName3 = file1TXTBX.Text;
                 fThree = true;
-                GoToForm3();
+                GoToForm(f3);
             }
             else
             {

@@ -9,8 +9,9 @@ namespace FinalProject
     using System.Text;
     using System.Windows.Forms;
     using System.Diagnostics;
+    using FinalProject.Classes;
 
-    public partial class Form1 : Form
+    public partial class Form1 : Form, IFormLoading
     {
         Form2 f2;
         public Form1()
@@ -30,34 +31,39 @@ namespace FinalProject
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (f2 is null)
-            {
-                f2 = new Form2();
-                f2.FormClosed += f2_FormClosed;
-            }
-
-            f2.Show(this);
-            this.Hide();
+   
+            GoToForm(f2);
         }
         private void button2_Click(object sender, EventArgs e)
         {
-            if (f2 is null)
-            {
-                f2 = new Form2();
-                f2.FormClosed += f2_FormClosed;
-            }
-
-            f2.Show(this);
-            this.Hide();
+   
+            GoToForm(f2);
         }
-        void f2_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            f2 = null;
-            Show();
-        }
+    
         private void button3_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
+
+        public void GoToForm(Form form)
+        {
+            if (form is null)
+            {
+                form = new Form2();
+                form.FormClosed += FormClosed;
+            }
+
+            form.Show(this);
+            this.Hide();
+        }
+        public void FormClosed(object sender, FormClosedEventArgs e)
+        {
+            f2 = null;
+            Show();
+        }
     }
+
+        
+
+    
 }
