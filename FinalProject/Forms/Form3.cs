@@ -37,9 +37,9 @@ namespace FinalProject.Forms
         int errorTick = 0;
         int errorReset = 10;
         int plotLimit = 1; // save
-        double revenue = 5000000; // save
+        double revenue = 200; // save
         int rebirth = 0; // save
-        double rGoal = 100; //1000000000;
+        double rGoal = 100000000;
         public double multiplier = 1.0; // save
         bool completedTutorial = false; //save
         bool[] plotPurchase = new bool[7]; //save
@@ -120,7 +120,7 @@ namespace FinalProject.Forms
 
         private void Form3_Load(object sender, EventArgs e)
         {
-            GameManager.SaveWorker = new List<Worker>(fieldWorkers);
+           /* GameManager.SaveWorker = new List<Worker>(fieldWorkers);
             GameManager.SaveMoney = revenue;
             GameManager.SavePlotLimit = plotLimit;
             GameManager.SaveRebirth = rebirth;
@@ -130,10 +130,10 @@ namespace FinalProject.Forms
             for (int i = 0; i < plotPurchase.Length; i++)
             {
                 GameManager.SavePlotPurchase[i] = plotPurchase[i];
-            }
+            }*/
 
 
-            RunTimeSet();
+            /*RunTimeSet();*/
 
             saveTimer.Start();
             errorLBL.Text = string.Empty;
@@ -164,8 +164,8 @@ namespace FinalProject.Forms
             saveTick++;
             if (saveTick >= saveTime)
             {
-                RunTimeSave();
-                FileSave();
+                /*RunTimeSave();
+                FileSave();*/
                 saveTick = 0;
             }
 
@@ -658,7 +658,7 @@ namespace FinalProject.Forms
         }
         void RebirthAvailable()
         {
-            if (revenue >= rebirth)
+            if (revenue >= rGoal)
             {
                 rebirthLabel.ForeColor = Color.Green;
             }
@@ -1320,7 +1320,7 @@ namespace FinalProject.Forms
 
         private void rebirthLabel_Click(object sender, EventArgs e)
         {
-            if (revenue >= rebirth)
+            if (revenue >= rGoal)
             {
                 fieldWorkers.Clear();
                 Worker rebirthWorker = new Worker(Worker.Type.Default, Worker.Rarity.Common);
